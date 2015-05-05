@@ -9,41 +9,34 @@ The project is the top-level element defining project properties, site pages, an
 * `workflows`: Array of WORKFLOWs
 
 ## Workflow
-Because tools are namespaced by workflow key ('mark','transcribe'), there will be only two workflows possible without hacking. **[Verify]** Workflow properties include:
+Supported workflows are Mark, Transcribe, and Verify. Their common properties are:
 * `key`: String - Unique id for this workflow. (e.g. 'mark', 'transcribe')
 * `label`: String - Friendly name for workflow (e.g. "Mark Stuff!")
 * `first_task`: TASK id
 * `tasks`: Hash mapping task keys to TASKs
 * `generates_subjects`: Bool
-* `subject_generation_after`: Int - Number of classifications a generated subject must represent before it's activated for the next workflow
-* `subject_generation_max`: Int - Number of classifications submitted into a generated subject that indicate its status should become 'contentious'
-* `retire_limit`: Int - Number indicating threshold for retiring the subject operated on in a given workflow. In Mark workflow, retire_limit is the number of times we require someone to say "There is nothing left to mark on this doc". In the Transcription workflow, retire_limit is ignored in favor of subject_generation_after. In the Verification workflow, retire_limit indicates the number of people that must agree 
-* `enables_workflows`: **[Deprecated?]** Hash mapping WORKFLOW ids to sub-hashes that include the following keys:
-    * `denormalized_fields`: Array of fields to copy into generated subjects. By default, the id of the SUBJECT acted upon (and task `type`?) is also copied. **[Verify]**
-    * **[Anything else? What other config required for subject generation?]**
-
-The enables_workflows object specifies for each workflow key a simple specification for transitioning submitted annotations from the current workflow to the workflow identified by the key.
+* `generates_subjects_for`: String - Name of workflow whose id should be attached to generated subjects, e.g. 'transcribe','verify'
+* `generates_subjects_after`: Int - Number of classifications a generated subject must represent before it's activated for the next workflow. In Transcribe workflow, upon activating a generated subject, the parent subject is retired (retire_limit ignored).
+* `generates_subjects_max`: Int - Number of classifications submitted into a generated subject that indicate its status should become 'contentious'
+* `retire_limit`: Int - Number indicating threshold for retiring the subject operated on in a given workflow. Really only relevant to Mark worfklow. In Mark workflow, retire_limit is the number of times we require someone to say "There is nothing left to mark on this doc". In the Transcription & Verification workflows, retire_limit is ignored in favor of subject_generation_after.
 
 ## Task
 * `key`: String - (Established as key of the task in the tasks hash in the workflow json.) Workflow-unique alphanumeric (e.g. '0','1','mark_one')
-* `tool`: Enum "pickand_mark_one", "rectangleTool","text-tool","number-tool","date-tool","composite-tool" - Seems to include these basic data types but also things like "drawing", "textBlock". Seems like `type` could refer to data type desired (e.g. string, date, int, float, bounding box, point, polygon) but may in current practice be used to hint at tool (e.g. pick_page_type, textBlock).
-* `directions`: Text - Friendly prompt given to user, which contextualizes task (e.g. "How many penguins are there?", "What color is this penguin?", "Choose the type of document") **[This is sometimes given as 'instruction']**
-* `field_name`: String - Another alphanumeric workflow-unique id like 'key' above? **[Verify]**
-* `tool`: String - Identifies tool to show. Note that there are distinct tools for mark and transcribe workflows. **[This is sometimes given as `tools`]***
-* `options`: Hash - Specify arbitrary tool options. See "Tools"
+* `tool`: Enum "pickand_mark_one", "pointTool", "rectangleTool", "text-tool", "number-tool", "date-tool", "composite-tool"
+* `instruction`: Text - Friendly prompt given to user, which contextualizes task (e.g. "How many penguins are there?", "What color is this penguin?", "Choose the type of document")
+* `generated_subject_type`: String - Unique string identifying the type of subject generated. This must be unique across all tasks in the workflow. The value must match a task key in the destination workflow.
+* `tool_config`: Hash - Specify arbitrary tool options. See "Tools"
 
 ## Classification
-A Classification packages up a set of annotations committed by a user for a given subject/subjectset. It serves mainly analytics purposes since
-* `location`: String - **[Not sure what this is]**
+An classification is a single statement a user makes about a subject in response to a single task. Drawing tasks create classifications that represent a single polygon. (Note many drawing tools are configured with repeat=true to generate multiple classifications.) PickOne tasks produce classifications that store the option chosen (e.g. 'yes','no'). Transcription tasks create classifications with the data entered.
 * `started_at`: Date - Submitted by JS when created
 * `finished_at`: Date - Submitted by JS when created
 * `user_agent`: String - Submitted by JS when created
 * `subject`: SUBJECT
 * `workflow`: WORKFLOW
-* `annotations`: Array of ANNOTATIONs
+* `data`: Hash - Hash of data collected by task. In the case of a marking task, may look like: {x: .., y: .., width: .., height: ..}. In the case of a pick_one tool, may be {value: 'yes'}. In the case of a transcription tool, may be {value: 'Bond St'}. If a compositeTool specifies "first_name" and "last_name" fields, the generated classification may contain {first_name: 'Charlie', last_name: 'Brown'}. If the tool is a verificationTool, the classification may contain {value: 'Bond Street'}. If the verification tool operates on a composite classification, the verification classification may look like {first_name: 'Charlie', last_name: 'Brown'}
 
 ## Annotation
-An annotation represents the data collected from a single task. Drawing tools create annotations that represent one/many polygons. Choice tasks produce annotations that store the option chosen (e.g. 'yes','no'). Transcription tools create annotations with the data entered.
 * `task`: String - Key of task (e.g. 'mark','transcribe')
 * `value`: Mixed - Can be a hash, string, int depending on task. If it's the response to a question, may be 'yes'. If it's the result of a drawing task, it may be an array of hashes with x, y, width, height, and tool (e.g. 'rectangle').
 
