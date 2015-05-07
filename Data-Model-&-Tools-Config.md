@@ -10,49 +10,72 @@ The project is the top-level element defining project properties, site pages, an
 
 ## Workflow
 Supported workflows are Mark, Transcribe, and Verify. Their common properties are:
-* `key`: String - Unique id for this workflow. (e.g. 'mark', 'transcribe')
+* `key`: String - (Established as key of the task in the tasks hash in the workflow json.) Unique alphanumeric key for this workflow. Must be one of 'mark','transcribe','verify' for now..
 * `label`: String - Friendly name for workflow (e.g. "Mark Stuff!")
-* `first_task`: TASK id
+* `first_task`: TASK key of first task to invoke. If the subject_type of the subject loaded matches a task key in the current workflow, that task will be loaded first instead.
 * `tasks`: Hash mapping task keys to TASKs
-* `generates_subjects`: Bool
-* `generates_subjects_for`: String - Name of workflow whose id should be attached to generated subjects, e.g. 'transcribe','verify'
-* `generates_subjects_after`: Int - Number of classifications a generated subject must represent before it's activated for the next workflow. In Transcribe workflow, upon activating a generated subject, the parent subject is retired (retire_limit ignored).
-* `generates_subjects_max`: Int - Number of classifications submitted into a generated subject that indicate its status should become 'contentious'
+* `generates_subjects`: Bool - Indicates that some submitted classifications may generate secondary/tertiary subjects.
+* `generates_subjects_for`: String - Name of next workflow to associate with generated subjects, e.g. 'transcribe','verify'
+* `generates_subjects_after`: Int - Number of classifications a generated subject must represent before it's activated for the next workflow. In Transcribe and Verify workflow, upon activating a generated subject, the parent subject is retired (retire_limit ignored).
+* `generates_subjects_max`: Int - Max number of classifications submitted into a generated subject before we mark its status 'contentious'
 * `retire_limit`: Int - Number indicating threshold for retiring the subject operated on in a given workflow. Really only relevant to Mark worfklow. In Mark workflow, retire_limit is the number of times we require someone to say "There is nothing left to mark on this doc". In the Transcription & Verification workflows, retire_limit is ignored in favor of subject_generation_after.
 
 ## Task
 * `key`: String - (Established as key of the task in the tasks hash in the workflow json.) Workflow-unique alphanumeric (e.g. '0','1','mark_one')
-* `tool`: Enum "pickand_mark_one", "pointTool", "rectangleTool", "text-tool", "number-tool", "date-tool", "composite-tool"
+* `tool`: Enum "pickAndMarkOne", "pointTool", "rectangleTool", "pickOne", "textTool", "numberTool", "dateTool", "compositeTool", "verifyTool"
 * `instruction`: Text - Friendly prompt given to user, which contextualizes task (e.g. "How many penguins are there?", "What color is this penguin?", "Choose the type of document")
+* `help`: Filename of html file in project config to load into a little slide-out/modal. **[to be better defined]**
 * `generated_subject_type`: String - Unique string identifying the type of subject generated. This must be unique across all tasks in the workflow. The value must match a task key in the destination workflow.
 * `tool_config`: Hash - Specify arbitrary tool options. See "Tools"
 
 ## Classification
-An classification is a single statement a user makes about a subject in response to a single task. Drawing tasks create classifications that represent a single polygon. (Note many drawing tools are configured with repeat=true to generate multiple classifications.) PickOne tasks produce classifications that store the option chosen (e.g. 'yes','no'). Transcription tasks create classifications with the data entered.
+An classification is a single statement a user makes about a subject in response to a single task. Drawing tasks create classifications that represent a single polygon. (Note many drawing tools are configured with repeat=true to generate multiple classifications.) PickOne tasks produce classifications that store the option chosen (e.g. 'yes','no'). Transcription tasks create classifications with the text entered.
 * `started_at`: Date - Submitted by JS when created
 * `finished_at`: Date - Submitted by JS when created
 * `user_agent`: String - Submitted by JS when created
 * `subject`: SUBJECT
 * `workflow`: WORKFLOW
-* `data`: Hash - Hash of data collected by task. In the case of a marking task, may look like: {x: .., y: .., width: .., height: ..}. In the case of a pick_one tool, may be {value: 'yes'}. In the case of a transcription tool, may be {value: 'Bond St'}. If a compositeTool specifies "first_name" and "last_name" fields, the generated classification may contain {first_name: 'Charlie', last_name: 'Brown'}. If the tool is a verificationTool, the classification may contain {value: 'Bond Street'}. If the verification tool operates on a composite classification, the verification classification may look like {first_name: 'Charlie', last_name: 'Brown'}
+* `data`: Hash - Hash of data collected by task.
 
-## Annotation
-* `task`: String - Key of task (e.g. 'mark','transcribe')
-* `value`: Mixed - Can be a hash, string, int depending on task. If it's the response to a question, may be 'yes'. If it's the result of a drawing task, it may be an array of hashes with x, y, width, height, and tool (e.g. 'rectangle').
+A note on the `data` field: The `data` should always be a Hash, even if the tool that generates it produces a single, scalar value. In those cases, the `data` should look like {value: '...'}.
+
+Marking tool (e.g. pickOneMarkOne) example `data`:
+```
+{x: .., y: .., width: .., height: ..}
+```
+PickOne tool example data:
+```
+{value: 'yes'}
+```
+Transcription tool example `data`:
+```
+{value: 'Bond St'}
+```
+Or, if a compositeTool is used, the keys of each tool in the `tools` configuration option should be used as the keys for the collected values:
+```
+{first_name: 'Charlie', last_name: 'Brown'}
+```
+VerificationTool `data` should store the chosen annotation value, so it will look identically to transcription `data`:
+```
+{value: 'Bond Street'}
+```
 
 ## Subject
 A "primary" subject represents a single image. A "secondary" subject represents an annotation made on a primary subject. A "tertiary" subject annotates a secondary subject. Fields include:
 * `name`: String
-* `location`: Hash mapping identifiers to URLs. (e.g. 'standard' => 'http://...')
-* `type`: Enum "root", ... **[What other values?]**
+* `location`: Hash mapping identifiers to URLs:
+  * `standard`: URL of standard image deriv
+  * `thumbnail`: URL of thumbnail
+  * `spec`: Hash specifying a region of the image. (Appears in some secondary subjects.) May contain:
+    * `x`: Integer - Pixel coordinate in 'standard' deriv
+    * `y`: Integer - ''
+    * `width`: Integer - Pixel width of region (if applicable)
+    * `height`: Integer - Pixel height of region (if applicable)
+* `type`: String - Default for primary subjects is "root". Secondary subject types are determined by the `subject_type` configured in task.
 * `meta_data`: Hash - Includes width, height and other arbitrary known data imported from subject CSVs that might be useful when transcribing like subject type, date
-* `thumbnail`: String - Thumbnail URL
-* `file_path`: String - Path/URL to original asset **[Verify]**
-* `classification_count`: Int - Denormalized count of subjects that are annotations on this subject.
-* `retire_count`: Int - Number of annotations required before this subject is retired. Inherited from Group.
-* `status`: Enum "active", "done", "contentious" - Subjects marked done are not served to any workflow.
-* `random_no`: Float (0...1) - Generated on-save.
-* `order`: Int - Order within Group? **[Verify]**
+* `classification_count`: Int - Denormalized count of classifications of this subject.
+* `retire_count`: Int - Default 0. Number of times a user has said "There's nothing left to mark". Only relevant in Mark.
+* `status`: Enum "active", "done", "contentious" - Only 'active' subjects Subjects marked done are not served to any workflow.
 
 # SubjectSet
 A Subject always belongs to a single SubjectSet. Multi-page documents are represented by multiple subjects associated by a single subject-set. Fields include:
@@ -63,8 +86,6 @@ A Subject always belongs to a single SubjectSet. Multi-page documents are repres
 Groups organize subject-sets into related collections.
 
 Note that although group membership and metadata may be helpful to the project maintainer and transcriber (if group metadata is displayed with member subjects) annotations are applied to subjects exclusively. It's not currently possible to annotate a group.
-
-Athough groups principally serve the purpose of collecting several intellectually distinct items under a single familiar topic or entity (e.g. grouping by ship in Old Weather), Groups may be exploited in the future to enable multi-image document annotation. Many items - like theater playbills - span multiple pages and it's sometimes necessary to see a page in the context of it's neighbors to adequately transcribe it. Theater playbill cast lists sometimes span multiple pages, for example; Page two of such a list may be confusing without being able to see the list heading on the preceding page. **[Verify]**
 
 Group fields include:
 * `name`: String - As given by groups CSV
@@ -78,18 +99,16 @@ Group fields include:
 # Tools
 Tools are pluggable, configurable widgets that perform a single, simple task related to identifying an area of the subject ("marking"), adding data to a subject ("transcribing"), or moving the user from one tool to the next ("core").
 
-**[Note that this gets pretty speculative. This is an attempt to formalize the conventions I see arising in the code.]**
 
-## Core Tools **[proposed designation]**
-Certain tools (e.g. 'pick_one') are "core tools", meaning they may appear in either the Transcribe or Mark workflows. Core tools are defined internally. **[Maybe better placed in components/core-tools or something?]** (If a tool isn't a core tool, it can be found in either components/mark or components/transcribe depending on the workflow in which it appears.)
+## Core Tools 
+Certain tools (e.g. 'pickOne') are "core tools", meaning they can appear in any workflow. Core tools are defined in components/tasks **[maybe better components/core-tools or something?]** (If a tool isn't a core tool, it can be found in either components/mark or components/transcribe depending on the workflow in which it appears.)
 
 ### Pick One
 Pick One is a simple tool that presents two or more optional tasks. This is currently defined as a hash mapping keys (e.g. "history_sheet", "attestation") to sub-hashes with a single next_task key that indicates the task. It's unclear what label is used for the option. **[Proposed revision below]***
  * `options`: Array of hashes with following properties
    * `label`: String - Friendly label of option (e.g. "This looks like a Casualty Form...", "This looks like an attestation..")
    * `next_task`: String - Key of TASK to jump to if user clicks this option. (Alt names we've used include `leads_to`, `task`)
-   * `number_of_rounds`: Enum "many", "one" - Default "one". Indicates how many iterations of choices user may make. If "many" user can return to the picker after completing an option so that other options can be pursued. "Many" should be used anytime there are multiple potentially relevant tools to apply, for example multiple entities to identify.
-
+ * `repeat`: Boolean indicating whether or not to allow user to choose again. If true, user can return to the picker after completing an option so that other options can be pursued.
 
 ## Marking Tools
 Marking tools include various methods for identifying specific points and areas of images. They're defined in components/mark.
