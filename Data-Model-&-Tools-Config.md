@@ -35,7 +35,7 @@ An classification is a single statement a user makes about a subject in response
 * `user_agent`: String - Submitted by JS when created
 * `subject`: SUBJECT
 * `workflow`: WORKFLOW
-* `data`: Hash - Hash of data collected by task.
+* `annotation`: Hash - Hash of data collected by task.
 
 A note on the `data` field: The `data` should always be a Hash, even if the tool that generates it produces a single, scalar value. In those cases, the `data` should look like {value: '...'}.
 
@@ -62,7 +62,7 @@ VerificationTool `data` should store the chosen annotation value, so it will loo
 
 ## Subject
 A "primary" subject represents a single image. A "secondary" subject represents an annotation made on a primary subject. A "tertiary" subject annotates a secondary subject. Fields include:
-* `name`: String
+* `name`: String - For 'root' subjects. Optional name for subject provided by CSV import.
 * `location`: Hash mapping identifiers to URLs:
   * `standard`: URL of standard image deriv
   * `thumbnail`: URL of thumbnail
@@ -72,10 +72,46 @@ A "primary" subject represents a single image. A "secondary" subject represents 
     * `width`: Integer - Pixel width of region (if applicable)
     * `height`: Integer - Pixel height of region (if applicable)
 * `type`: String - Default for primary subjects is "root". Secondary subject types are determined by the `subject_type` configured in task.
-* `meta_data`: Hash - Includes width, height and other arbitrary known data imported from subject CSVs that might be useful when transcribing like subject type, date
+* `meta_data`: Hash - Includes width, height and other arbitrary data known about root subjects - imported from subject CSVs that might be useful when transcribing like subject type, date
+* `annotation`: Hash - The classification data. For generated secondary/tertiary subjects, this hash should be copied from `data` property of the classification(s) that generated it.
 * `classification_count`: Int - Denormalized count of classifications of this subject.
 * `retire_count`: Int - Default 0. Number of times a user has said "There's nothing left to mark". Only relevant in Mark.
 * `status`: Enum "active", "done", "contentious" - Only 'active' subjects Subjects marked done are not served to any workflow.
+
+Example root subject:
+```
+{
+  "name": "Page 1",
+  "location": {
+    	"state" : "active",
+    	"type" : "root",
+    	"file_path" : "http://demo.zooniverse.org/whaling-logs-test-data/KWM_51_JPGs/logbookofphillip00unse_0241.jpg",
+    	"location" : {
+    		"standard" : "http://demo.zooniverse.org/whaling-logs-test-data/KWM_51_JPGs/logbookofphillip00unse_0241.jpg",
+    		"thumbnail" : "http://demo.zooniverse.org/whaling-logs-test-data/KWM_51_JPGs/logbookofphillip00unse_0241.jpg"
+    	},
+    	"retire_count" : null,
+    	"meta_data" : {
+    		"order" : "241",
+    		"width" : "2048",
+    		"height" : "3380",
+    		"capture_location" : "n/a",
+    		"date" : "n/a",
+    		"set_key" : "n/a"
+    	},
+    	"workflow_id" : ObjectId("55477dbb7061751603000000"),
+    	"subject_set_id" : ObjectId("55477dbf70617516036f0200"),
+    	"random_no" : 0.6645554681836298,
+    	"updated_at" : ISODate("2015-05-04T14:10:08.327Z"),
+    	"created_at" : ISODate("2015-05-04T14:10:08.325Z")
+
+      "standard": ...
+
+    }
+    }
+	"classification_count" : 0,
+}
+```
 
 # SubjectSet
 A Subject always belongs to a single SubjectSet. Multi-page documents are represented by multiple subjects associated by a single subject-set. Fields include:
@@ -99,118 +135,189 @@ Group fields include:
 # Tools
 Tools are pluggable, configurable widgets that perform a single, simple task related to identifying an area of the subject ("marking"), adding data to a subject ("transcribing"), or moving the user from one tool to the next ("core").
 
+Tools are specified in a task config via `tool` and tool specific configuration is specified via `tool_config`. For example:
 
-## Core Tools 
-Certain tools (e.g. 'pickOne') are "core tools", meaning they can appear in any workflow. Core tools are defined in components/tasks **[maybe better components/core-tools or something?]** (If a tool isn't a core tool, it can be found in either components/mark or components/transcribe depending on the workflow in which it appears.)
+```
+  ...
+  tasks: {
+    "determine_has_records": {
 
-### Pick One
-Pick One is a simple tool that presents two or more optional tasks. This is currently defined as a hash mapping keys (e.g. "history_sheet", "attestation") to sub-hashes with a single next_task key that indicates the task. It's unclear what label is used for the option. **[Proposed revision below]***
- * `options`: Array of hashes with following properties
+      "tool": "pickOne",
+
+      "tool_config": {
+        "options": {
+          "yes": {
+            "label": "Yes",
+            "next_task": "identify_records"
+          },
+          "no": {
+            "label": "No"
+          }
+        }
+      }
+
+    }
+  }
+```
+
+## Core Tools
+Certain tools (e.g. 'pickOne') are "core tools", meaning they can appear in any workflow. Core tools are defined in components/core-tools. (If a tool isn't a core tool, it can be found in either components/mark or components/transcribe depending on the workflow in which it appears.)
+
+### Pick One (pickOne)
+Pick One is a simple tool that presents two or more optional tasks. Supported configuration options:
+ * `options`: Hash mapping keys to hashes with following properties:
    * `label`: String - Friendly label of option (e.g. "This looks like a Casualty Form...", "This looks like an attestation..")
-   * `next_task`: String - Key of TASK to jump to if user clicks this option. (Alt names we've used include `leads_to`, `task`)
- * `repeat`: Boolean indicating whether or not to allow user to choose again. If true, user can return to the picker after completing an option so that other options can be pursued.
+   * `next_task`: String - Key of TASK to jump to if user clicks this option.
+
+The classification generated by a pickOne task contains the following data fields:
+ * `value`: String - The key of the option chosen.
+
+### Pick Many (pickMany)
+Pick Many is similar to Pick One, but allows user to select multiple options before continuing, all of which are stored in a single generated classification. Supported configuration options:
+ * `options`: Hash mapping keys to hashes with following properties:
+   * `label`: String - Friendly label of option (e.g. "This looks like a Casualty Form...", "This looks like an attestation..")
 
 ## Marking Tools
-Marking tools include various methods for identifying specific points and areas of images. They're defined in components/mark.
+Marking tools include various methods for identifying specific points and areas of images. They're defined in components/mark/tools.
 
-All marking tools generate the following common metadata fields (in addition to tool-specific metadata noted below):
- * `x`: Integer - Pixel coordinate within parent subject
- * `y`: Integer - Pixel coordinate within parent subject
-
-**[Proposed]** All marking tools accept the following options (in addition to tool specific options noted below):
+All marking tools accept the following config params (in addition to tool specific params noted below):
 
  * `fill_color`: String - CSS color. (Default "rgba(0,0,0,0.30)")
  * `stroke_color`: String - CSS color. (Default "#fff")
  * `stroke_width`: Integer Pixel stroke width (Default 3)  
 
-### Point Tool
-Special Options:
+All marking tools generate the following classification data (in addition to tool-specific data noted below):
+ * `x`: Integer - Pixel coordinate within parent subject
+ * `y`: Integer - Pixel coordinate within parent subject
+
+### Pick One Mark One (pickOneMarkOne)
+PickOneMarkOne is the sole marking tool. It produces a menu of "marking types" in the right column, which are associated with user-supplied labels.
+
+Tool-specific config options include:
+ * `options`: Array of hashes defining the kind of marking types that can be made.
+
+Each hash passed to `options` should define a marking type using the following properties:
+ * `type`: The marking type. Must be one of "pointTool", "rectangleTool", "textRowTool"
+ * `label`: The label to display, which the user clicks on to activate the marking type.
+ * `color`: The color of the displayed mark (?)
+
+The supported marking types and their optional (proposed) additional config params are described below:
+
+#### i. Point Tool (pointTool)
+A simple point on the document. Optional config:
  * `radius`: Integer - Pixel radius (Default 40)
 
-### Text Row Tool
+#### ii. Rectangle Tool (rectangleTool):
+Rectangular selector for identifying arbitrary rectangular regions of a document.
+
+Tool-specific config options include:
+ * `min_height`: Integer (or float percentage of subject)
+ * `max_height`: ditto
+
+Tool-specific classification data generated by rectangleRow tools:
+ * `width`: Integer - Width of region
+ * `height`: Integer - Height of region
+
+#### iii. Text Row Tool (textRowTool)
 Document-wide rectangular selector suited to identifying rows of horizontal text that span the width of the document.
 
-Extra metadata generated:
- * `yUpper`: Integer
- * `yLower`: Integer
-
-Options:
+Tool-specific config options include:
  * `min_height`: Integer (or float percentage of subject)
  * `max_height`: ditto
 
-### Vertical Mark Tool
-**[I'm not sure what this is.]**
-
-Extra metadata generated:
+Tool-specific classification data generated by textRow tools:
  * `yUpper`: Integer
  * `yLower`: Integer
 
-Options:
- * `min_height`: Integer (or float percentage of subject)
- * `max_height`: ditto
+Example pickOneMarkOne config:
+```
+"identify_records": {
+  "tool": "pickOneMarkOne",
+  "instruction": "Pick a field and mark it with the corresponding marking tool.",
+  "tool_config": {
+    "options": [
+      { "type": "rectangleTool",
+        "label": "Blocky region of the doc",
+        "color": "green",
+        "max_height": 0.6
+      },
+      { "type": "rectangleTool",
+        "label": "Row of text",
+        "color": "blue"
+      }
+    ]
+  }
+}
+```
 
 ## Transcribe Tools
-Transcribe tools are widgets suitable for gathering specific types of data with configurable constraints.
+Transcribe tools are widgets suitable for gathering typed data with configurable constraints.
 
-### Transcribe Row Tool
-At writing, this tool presents multiple forms - one for each transcribe task. Each form contains a single field styled based on the task type property.
-
-### Text Tool  **[proposed]**
-Probably the simplest tool, the text tool presents a single text input. The tool can be augmented with options below.
+### Text Tool (textTool)
+Probably the simplest transcription tool, the text tool presents a single text input. The tool can be augmented with options below.
 
 Options:
  * `limit`: Integer - Character limit.
- * `suggest`: Either an array of strings (e.g. ["cat","dog","other"]) or a URL returning auto-complete suggestions for current entry (e.g. "http://example.com/terms/suggest?term=%%TERM%%" )
+ * `suggest`: Indicates should autocomplete. `Suggest` supports the following possible values:
+  * An array of literal strings (e.g. ["cat","dog","other"])
+  * A URL returning auto-complete suggestions for current entry (e.g. "http://example.com/terms/suggest?term=%%TERM%%" )
+  * The phrase "common", which indicates the most commonly typed values for the current input will be suggested.
  * `multiline`: Boolean - Indicates whether or not value is expected to have line-breaks. Note that sufficiently large values of `limit` imply use of a textarea regardless.
  * `match`: String - Regex defining valid strings (e.g. "^[a-z]+$")
 
-For example,
+Configuration example:
 ```
-transcribe_workflow = {
-    "key":             "transcribe",
-    "label":             "Transcribe Content",
-    "first_task":        "journal_entry",
-    "tasks": {
-      "journal_entry": {
-        "key":          "0",
-        "tool":         "text-tool",
-        "tool_options": {
-          "limit": null,
-          "multiline": true
-        },
-        "instruction":  "Drag a mark around a block of text.",
+  ...
+  tasks: {
+    "transcribe_mortgager_name": {
+      "tool": "textTool",
+      "tool_config": {
+        "limit": 100
       }
     }
-    "enables_workflows": {},
-    "project":           ...
-}
+  }
+  ...
 ```
-### Number Tool  **[proposed]**
-An extension of the Text Tool (perhaps using `match` option to restrict characters like "^-?\d+([,.]\d+)?$")
+
+### Number Tool (numberTool) **[proposed]**
+An extension of the Text Tool (perhaps using `match` option to restrict characters like "^-?\d+([,.]\d+)?$"). Supported config options:
  * `minimum`: Integer/Float
  * `maximum`: Integer/Float
 
-### Select Tool  **[proposed]**
-Useful when expected values are few, presents valid options as a list, optionally with a manual entry. Options include:
- * `options`: Array of string values
- * `allow_other`: Boolean - If true, final option will be "Other..." and will allow manual entry
- * `multiselect`: Boolean - If true, multiple values can be selected.
-
-### Boolean Tool  **[proposed]**
-Really just a shorthand for the Select Tool with `options` = ["Yes", "No"]
-
-### Date Tool  **[proposed]**
-A date (and date range) picker that supports approximates dates and pre-1970 dates.
+### Date Tool (dateTool)
+A date (and date range) picker that supports approximates dates and pre-1970 dates. Supported config options:
 * `minimum`: String - ISO 8601 date string establishing oldest allowed date (e.g. "-30000101" for 3000 BCE)
 * `maximum`: String - ISO 8601 date string establishing maximum allowed date (e.g. "20150227")
 * `range`: Boolean - If true, a date range may be selected
 * `allow_approximate`: Boolean - If true, user may check a box to indicate date is approximate.
 
-### Composite Tool  **[proposed]**
-A composite tool is a tool composed of two or more basic tools. A composite tool presents multiple tools side by side for cases where the mark being considered contains multiple distinct data that are confusing to consider in isolation. Options include:
- * `tools`: Array of tool configurations from those listed above.
+### Composite Tool (compositeTool)
+A composite tool is a tool composed of two or more basic tools. A composite tool presents multiple tools side by side for cases where the mark being considered contains multiple distinct data that are confusing to consider in isolation. Config options include:
+ * `tools`: Array of hashes defining what tools to compose. Each hash should include:
+  * `tool`: Key of tool
+  * `tool_config`: Hash of tool specific config options (refer to tool specific config options above)
 
-
+Note that composite tool classifications are special in that they are a hash of the classifications generated by each of their constituent tools. For example, if a composite tool is configured like this:
+```
+"em_transcribe_valuation": {
+  "tool": "compositeTool",
+  "tool_config": {
+    "tools": {
+      "em_valuation_date": {
+        "tool": "dateTool",
+        "tool_config": {},
+        "label": "Record Date"
+      },  
+      "em_valuation_amount": {
+        "tool": "textTool",
+        "tool_config": {},
+        "label": "Amount"
+      }
+    }
+  },  
+  "instruction": "Enter any dated property valuations that were recorded"
+}
+```
 
 # Frontend Components
 
