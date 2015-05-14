@@ -37,17 +37,17 @@ An classification is a single statement a user makes about a subject in response
 * `workflow`: WORKFLOW
 * `annotation`: Hash - Hash of data collected by task.
 
-A note on the `data` field: The `data` should always be a Hash, even if the tool that generates it produces a single, scalar value. In those cases, the `data` should look like {value: '...'}.
+A note on the `data` field: The `data` should always be a Hash, even if the tool that generates it produces a single, scalar value. In those cases, the `annotation` should look like {value: '...'}.
 
-Marking tool (e.g. pickOneMarkOne) example `data`:
+Marking tool (e.g. pickOneMarkOne) example `annotation`:
 ```
 {x: .., y: .., width: .., height: ..}
 ```
-PickOne tool example data:
+PickOne tool example `annotation`:
 ```
 {value: 'yes'}
 ```
-Transcription tool example `data`:
+Transcription tool example `annotation`:
 ```
 {value: 'Bond St'}
 ```
@@ -55,7 +55,7 @@ Or, if a compositeTool is used, the keys of each tool in the `tools` configurati
 ```
 {first_name: 'Charlie', last_name: 'Brown'}
 ```
-VerificationTool `data` should store the chosen annotation value, so it will look identically to transcription `data`:
+VerificationTool `annotation` should store the chosen annotation value, so it will look identically to transcription `data` field:
 ```
 {value: 'Bond Street'}
 ```
@@ -66,50 +66,72 @@ A "primary" subject represents a single image. A "secondary" subject represents 
 * `location`: Hash mapping identifiers to URLs:
   * `standard`: URL of standard image deriv
   * `thumbnail`: URL of thumbnail
-  * `spec`: Hash specifying a region of the image. (Appears in some secondary subjects.) May contain:
-    * `x`: Integer - Pixel coordinate in 'standard' deriv
-    * `y`: Integer - ''
-    * `width`: Integer - Pixel width of region (if applicable)
-    * `height`: Integer - Pixel height of region (if applicable)
-* `type`: String - Default for primary subjects is "root". Secondary subject types are determined by the `subject_type` configured in task.
-* `meta_data`: Hash - Includes width, height and other arbitrary data known about root subjects - imported from subject CSVs that might be useful when transcribing like subject type, date
-* `annotation`: Hash - The classification data. For generated secondary/tertiary subjects, this hash should be copied from `data` property of the classification(s) that generated it.
+* `type`: String - Default for primary subjects is "root". Secondary subject types are determined by the `subject_type` configured in task. It's thus always either "root" or a user-supplied value like "em_mark_record".
+* `meta_data`: Hash - Includes arbitrary data known about root subjects - imported from subject CSVs that might be useful when transcribing like subject type, date
+* `data`: Hash - The classification data. For generated secondary/tertiary subjects, this hash should be copied from `annotation` property of the classification(s) that generated it.
 * `classification_count`: Int - Denormalized count of classifications of this subject.
-* `retire_count`: Int - Default 0. Number of times a user has said "There's nothing left to mark". Only relevant in Mark.
+* `retire_votes`: Int - Default 0. Number of times a user has said "There's nothing left to mark". Only relevant in Mark.
 * `status`: Enum "active", "done", "contentious" - Only 'active' subjects Subjects marked done are not served to any workflow.
+* `width`: Int - Pixel width of root subj
+* `height`: Int - Pixel height of root subj
 
 Example root subject:
 ```
 {
   "name": "Page 1",
-  "location": {
-    	"state" : "active",
-    	"type" : "root",
-    	"file_path" : "http://demo.zooniverse.org/whaling-logs-test-data/KWM_51_JPGs/logbookofphillip00unse_0241.jpg",
-    	"location" : {
-    		"standard" : "http://demo.zooniverse.org/whaling-logs-test-data/KWM_51_JPGs/logbookofphillip00unse_0241.jpg",
-    		"thumbnail" : "http://demo.zooniverse.org/whaling-logs-test-data/KWM_51_JPGs/logbookofphillip00unse_0241.jpg"
-    	},
-    	"retire_count" : null,
-    	"meta_data" : {
-    		"order" : "241",
-    		"width" : "2048",
-    		"height" : "3380",
-    		"capture_location" : "n/a",
-    		"date" : "n/a",
-    		"set_key" : "n/a"
-    	},
-    	"workflow_id" : ObjectId("55477dbb7061751603000000"),
-    	"subject_set_id" : ObjectId("55477dbf70617516036f0200"),
-    	"random_no" : 0.6645554681836298,
-    	"updated_at" : ISODate("2015-05-04T14:10:08.327Z"),
-    	"created_at" : ISODate("2015-05-04T14:10:08.325Z")
+  "status" : "active",
+  "type" : "root",
+  "location" : {
+    "standard" : "http://demo.zooniverse.org/whaling-logs-test-data/KWM_51_JPGs/logbookofphillip00unse_0241.jpg",
+    "thumbnail" : "http://demo.zooniverse.org/whaling-logs-test-data/KWM_51_JPGs/logbookofphillip00unse_0241.jpg"
+  },
+  "retire_votes" : 0,
+  "classification_count" : 1,
+  "width" : "2048",
+  "height" : "3380",
+  "meta_data" : {
+    "capture_location" : "n/a",
+    "date" : "n/a",
+    "set_key" : "n/a"
+  },
+  "workflow_id" : ObjectId("55477dbb7061751603000000"),
+  "subject_set_id" : ObjectId("55477dbf70617516036f0200"),
+  "random_no" : 0.6645554681836298,
+  "updated_at" : ISODate("2015-05-04T14:10:08.327Z"),
+  "created_at" : ISODate("2015-05-04T14:10:08.325Z")
+}
+```
 
-      "standard": ...
-
-    }
-    }
-	"classification_count" : 0,
+Example secondary subject (a mark created on the root subject above):
+```
+{
+  "name": null,
+  "status" : "active",
+  "type" : "em_mark_record",
+  "location" : {
+    "standard" : "http://demo.zooniverse.org/whaling-logs-test-data/KWM_51_JPGs/logbookofphillip00unse_0241.jpg",
+    "thumbnail" : "http://demo.zooniverse.org/whaling-logs-test-data/KWM_51_JPGs/logbookofphillip00unse_0241.jpg"
+  },
+  "retire_votes" : null,
+  "classification_count" : 0,
+  "width" : "2048",
+  "height" : "3380",
+  "meta_data" : {
+    "capture_location" : "n/a",
+    "date" : "n/a",
+    "set_key" : "n/a"
+  },
+  "data" : {
+    "x": 123,
+    "y": 567,
+    "width": 1356,
+    "height": 987
+  }
+  "workflow_id" : ObjectId("5554c24770617577c0010000"),
+  "subject_set_id" : ObjectId("55477dbf70617516036f0200"),
+  "random_no" : 0.6645554681836298,
+  "updated_at" : ISODate("2015-05-04T14:10:08.327Z"),
+  "created_at" : ISODate("2015-05-04T14:10:08.325Z")
 }
 ```
 
