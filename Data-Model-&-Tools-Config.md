@@ -60,6 +60,70 @@ VerificationTool `annotation` should store the chosen annotation value, so it wi
 {value: 'Bond Street'}
 ```
 
+For example, when committing a mark, the data posted to the classifications endpoint might look like this:
+```
+{
+  "classifications": [
+    {
+      "subject_id":"5554c24770617577c0040000",
+      "workflow_id":"5554c24770617577c0000000",
+      "subject_type":"em_marked_record",
+      "task":"identify_records",
+      "toolName":"rectangleTool",
+      "annotation": {
+        "x":189.72857142857143,
+        "y":147.28764273515156,
+        "width":1807.4142857142856,
+        "height":1160.8263368109401
+      },
+      "started_at":"2015-05-14T15:48:24.878Z",
+      "finished_at":"2015-05-14T15:48:24.878Z"
+    }
+  ]
+}
+```
+
+When committing some transcribed data in the Transcribe workflow, the data posted to the classifications endpoint might look like this:
+```
+{
+  "classifications": [
+    {
+      "subject_id":"5554c24770617577c0040000",
+      "workflow_id":"5554c24770617577c0000000",
+      "subject_type":"em_transcribed_mortgager_name",
+      "task":"em_transcribe_mortgager_name",
+      "toolName":"textTool",
+      "annotation": {
+        "value": 'Charlie Brown'
+      },
+      "started_at":"2015-05-14T15:48:24.878Z",
+      "finished_at":"2015-05-14T15:48:24.878Z"
+    }
+  ]
+}
+```
+
+When committing some transcribed data using a composite tool in the Transcribe workflow, the data posted to the classifications endpoint might look like this:
+```
+{
+  "classifications": [
+    {
+      "subject_id":"5554c24770617577c0040000",
+      "workflow_id":"5554c24770617577c0000000",
+      "subject_type":"em_transcribed_valuation",
+      "task":"em_transcribe_valuation",
+      "toolName":"compositeTool",
+      "annotation": {
+        "date": '1879 November'
+        "amount": '$1200'
+      },
+      "started_at":"2015-05-14T15:48:24.878Z",
+      "finished_at":"2015-05-14T15:48:24.878Z"
+    }
+  ]
+}
+```
+
 ## Subject
 A "primary" subject represents a single image. A "secondary" subject represents an annotation made on a primary subject. A "tertiary" subject annotates a secondary subject. Fields include:
 * `name`: String - For 'root' subjects. Optional name for subject provided by CSV import.
