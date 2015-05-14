@@ -132,6 +132,12 @@ A "primary" subject represents a single image. A "secondary" subject represents 
   * `thumbnail`: URL of thumbnail
 * `type`: String - Default for primary subjects is "root". Secondary subject types are determined by the `subject_type` configured in task. It's thus always either "root" or a user-supplied value like "em_mark_record".
 * `meta_data`: Hash - Includes arbitrary data known about root subjects - imported from subject CSVs that might be useful when transcribing like subject type, date
+* `region`: Hash - Defines the sub-region of the root subject. Not present in root subjects. Includes following fields:
+  * `tool_name`: String - The name of the tool that generated the region (e.g. 'rectangleTool') **[Should this maybe just be `type` and refer to the abstract class of poly (rectangle, ellipse, point) since maybe it's not really important what tool generated it?]**
+  * `x`: Int - The pixel x-coord, if applicable
+  * `y`: Int - The pixel y-coord, if applicable
+  * `width`: Int - The pixel width, if applicable
+  * `height`: Int - The pixel width, if applicable
 * `data`: Hash - The classification data. For generated secondary/tertiary subjects, this hash should be copied from `annotation` property of the classification(s) that generated it.
 * `classification_count`: Int - Denormalized count of classifications of this subject.
 * `retire_votes`: Int - Default 0. Number of times a user has said "There's nothing left to mark". Only relevant in Mark.
