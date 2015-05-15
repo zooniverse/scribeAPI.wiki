@@ -25,7 +25,7 @@ Supported workflows are Mark, Transcribe, and Verify. Their common properties ar
 * `tool`: Enum "pickAndMarkOne", "pointTool", "rectangleTool", "pickOne", "textTool", "numberTool", "dateTool", "compositeTool", "verifyTool"
 * `instruction`: Text - Friendly prompt given to user, which contextualizes task (e.g. "How many penguins are there?", "What color is this penguin?", "Choose the type of document")
 * `help`: Filename of html file in project config to load into a little slide-out/modal. **[to be better defined]**
-* `generated_subject_type`: String - Unique string identifying the type of subject generated. This must be unique across all tasks in the workflow. The value must match a task key in the destination workflow.
+* `generates_subject_type`: String - Unique string identifying the type of subject generated. This must be unique across all tasks in the workflow. The value must match a task key in the destination workflow.
 * `tool_config`: Hash - Specify arbitrary tool options. See "Tools"
 
 ## Classification
