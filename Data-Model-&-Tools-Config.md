@@ -8,17 +8,57 @@ The project is the top-level element defining project properties, site pages, an
 * `title`: String
 * `workflows`: Array of WORKFLOWs
 
-## Workflow
+## <a name="workflow"></a>Workflow
 Supported workflows are Mark, Transcribe, and Verify. Their common properties are:
 * `key`: String - (Established as key of the task in the tasks hash in the workflow json.) Unique alphanumeric key for this workflow. Must be one of 'mark','transcribe','verify' for now..
 * `label`: String - Friendly name for workflow (e.g. "Mark Stuff!")
 * `first_task`: TASK key of first task to invoke. If the subject_type of the subject loaded matches a task key in the current workflow, that task will be loaded first instead.
 * `tasks`: Hash mapping task keys to TASKs
-* `generates_subjects`: Bool - Indicates that some submitted classifications may generate secondary/tertiary subjects.
-* `generates_subjects_for`: String - Name of next workflow to associate with generated subjects, e.g. 'transcribe','verify'
-* `generates_subjects_after`: Int - Number of classifications a generated subject must represent before it's activated for the next workflow. In Transcribe and Verify workflow, upon activating a generated subject, the parent subject is retired (retire_limit ignored).
-* `generates_subjects_max`: Int - Max number of classifications submitted into a generated subject before we mark its status 'contentious'
+* `delete_limit`: Int - Threshold for removal; Number of people that must say "This is invalid" about a given subject before its status is set to "invalid". This status is similar to "retired" and "complete" in that the subject will be hidden from many views. See also Subject#deleting_users. Default null, indicating subjects can not be deleted.
 * `retire_limit`: Int - Number indicating threshold for retiring the subject operated on in a given workflow. Really only relevant to Mark worfklow. In Mark workflow, retire_limit is the number of times we require someone to say "There is nothing left to mark on this doc". In the Transcription & Verification workflows, retire_limit is ignored in favor of subject_generation_after.
+* `generates_subjects`: Bool - Indicates that some submitted classifications may generate secondary/tertiary subjects. Default true.
+* `generates_subjects_for`: String - Name of next workflow (if any) to associate with generated subjects, e.g. 'transcribe','verify', or (default) null, which indicates there is no next workflow.
+* `generates_subjects_after`: Int - Number of classifications a generated subject must represent before it's activated for the next workflow. In Transcribe and Verify workflow, upon activating a generated subject, the parent subject acquires status "complete". Default 1.
+* `generates_subjects_max`: Int - Max number of distinct annotations that a generated subject may represent before we mark its status 'contentious'. Default 10.
+* `generates_subjects_method`: String - Available options are:
+  * `one-per-classification`: Indicates that the submitted classification's annotation should be used to generate a single subject without considering any other classifications submitted for that subject. Used in Mark when generating subjects for Transcribe.
+  * `collect-unique`: Indicates that the generated subject should assemble all distinct classifications for the given subject as a list. Used in Transcribe when generating subjects for Verify.
+  * `select-most-popular`: Indicates that the generated subject should consider all classifications for the given subject and select the annotation value that is most popular. Used in Verify for generating
+
+Example generates_subjects_* configurations for various workflows:
+
+Mark:
+```
+  ...
+  "generates_subjects_for": "transcribe",
+  "generates_subjects_after": 1,
+  "generates_subjects_method": "one-per-classification",
+  "generates_subjects_max": null, # meaningless in this context because method 'one-per-classification' implies there will be at most 1 classification per generated subject
+  "retire_limit": 3,
+  ...
+```
+
+Transcribe:
+```
+  ...
+  "generates_subjects_for": "verify",
+  "generates_subjects_after": 3, # activate subjects for verification after 3 classifications
+  "generates_subjects_max": 10, # set status of a tertiary subject to 'contentious' if 10 different transcriptions submitted
+  "generates_subjects_method": "collect-unique", # assemble submitted classifications into a list of distinct choices
+  "delete_limit": 3, # require 5 delete votes before deleting a mark
+  ...
+```
+
+Verify:
+```
+  ...
+  "generates_subjects_for": null, # generate subjects, but not attached to any workflow
+  "generates_subjects_after": 3, # require at least 3 verifications before counting classifications ("votes" in this context)
+  "generates_subjects_max": 30, # if after 30 votes, we still don't have a strong majority voting for one transcription, set status to 'contentious'
+  "generates_subjects_method": "most-popular", # we select the value with the most votes
+  "generates_subjects_agreement": 0.75 # Require a 3/4 majority (after 3 votes) to set subject to 'done'
+  ...
+```
 
 ## Task
 * `key`: String - (Established as key of the task in the tasks hash in the workflow json.) Workflow-unique alphanumeric (e.g. '0','1','mark_one')
@@ -37,7 +77,7 @@ An classification is a single statement a user makes about a subject in response
 * `workflow`: WORKFLOW
 * `annotation`: Hash - Hash of data collected by task.
 
-A note on the `data` field: The `data` should always be a Hash, even if the tool that generates it produces a single, scalar value. In those cases, the `annotation` should look like {value: '...'}.
+A note on the `annotation` field: The `annotation` should always be a Hash, even if the tool that generates it produces a single, scalar value. In those cases, the `annotation` should look like {value: '...'}.
 
 Marking tool (e.g. pickOneMarkOne) example `annotation`:
 ```
@@ -55,7 +95,7 @@ Or, if a compositeTool is used, the keys of each tool in the `tools` configurati
 ```
 {first_name: 'Charlie', last_name: 'Brown'}
 ```
-VerificationTool `annotation` should store the chosen annotation value, so it will look identically to transcription `data` field:
+VerificationTool `annotation` should store the chosen annotation value:
 ```
 {value: 'Bond Street'}
 ```
@@ -140,8 +180,9 @@ A "primary" subject represents a single image. A "secondary" subject represents 
   * `height`: Int - The pixel width, if applicable
 * `data`: Hash - The classification data. For generated secondary/tertiary subjects, this hash should be copied from `annotation` property of the classification(s) that generated it.
 * `classification_count`: Int - Denormalized count of classifications of this subject.
-* `retire_votes`: Int - Default 0. Number of times a user has said "There's nothing left to mark". Only relevant in Mark.
-* `status`: Enum "active", "done", "contentious" - Only 'active' subjects Subjects marked done are not served to any workflow.
+* `retire_count`: Int - Default 0. Number of times a user has said "There's nothing left to mark". Only relevant in Mark.
+* `status`: Enum "active", "done", "contentious", "invalid" - Only 'active' subjects Subjects marked done are not served to any workflow.
+* `deleting_users`: Array - List of user ObjectIds that marked this subject invalid in a workflow with `delete_limit` set.
 * `width`: Int - Pixel width of root subj
 * `height`: Int - Pixel height of root subj
 
@@ -155,7 +196,7 @@ Example root subject:
     "standard" : "http://demo.zooniverse.org/whaling-logs-test-data/KWM_51_JPGs/logbookofphillip00unse_0241.jpg",
     "thumbnail" : "http://demo.zooniverse.org/whaling-logs-test-data/KWM_51_JPGs/logbookofphillip00unse_0241.jpg"
   },
-  "retire_votes" : 0,
+  "retire_count" : 0,
   "classification_count" : 1,
   "width" : "2048",
   "height" : "3380",
@@ -182,7 +223,7 @@ Example secondary subject (a mark created on the root subject above):
     "standard" : "http://demo.zooniverse.org/whaling-logs-test-data/KWM_51_JPGs/logbookofphillip00unse_0241.jpg",
     "thumbnail" : "http://demo.zooniverse.org/whaling-logs-test-data/KWM_51_JPGs/logbookofphillip00unse_0241.jpg"
   },
-  "retire_votes" : null,
+  "retire_count" : null,
   "classification_count" : 0,
   "width" : "2048",
   "height" : "3380",
