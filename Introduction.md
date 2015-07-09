@@ -16,4 +16,111 @@ This serves to highlight one more advantage of independent workflows in the fron
 
 <sup>1</sup> <sub>“marks” are sent to the server as a classification and denormalized into a transcription subject. During denormalization, some fields from the “mark” classification are transferred to a “transcribe” subject when it is generated. The more crucial fields include the “mark” subject’s ID, the annotation data that specifies a mark’s location and/or dimensions, and the type of data represented by the mark.</sub>
 
+# Subjects, Workflows, and Classifications (Oh, my!)
+The API provides subjects, defines workflows, and receives classifications. In addition, the site content, from the custom background image URL to the HTML markup representing the web page content, is returned by the API and inserted into existing templates.
+
+[TO DO: write about how subjects are fetched]
+
+# Subject-Workflow Relationship
+Each subject belongs to a specific workflow. Therefore, in order to retrieve subjects, a workflow must be designated. Scribe 2.0 provides the following endpoint for this,
+
+http://project.scribe.org/workflows/:workflow_id/subjects.json?limit=:limit
+
+where :workflow_id is the ID or name of a specific workflow and :limit specifies the maximum number of subjects to return. The subjects are returned in a JSON object.
+
+A workflow contains all the necessary information to produce a classification for a particular subject. This includes a list of tasks to be completed, their progression (defined by specifying the next task in the sequence), the required tools, available choices, and instructions to prompt the user to perform a particular action.
+
+
+# The Lifecycle of a Subject
+## Creation
+## Retirement
+### Retirement Rules
+The status field in the subject’s model can take on the following values
+* inactive
+* active
+* retired
+* complete
+
+# What is a classification?
+
+A classification is a record of a user’s work on a subject. There is a one-to-one relationship between subjects and classifications. Think of a classification is the end-product of a workflow, where user-generated data gets appended after the completion of each task within the workflow. 
+
+Like subjects, classifications are represented as JSON objects containing key/value hashes and arrays. Data collected from a user is stored within the “annotations” array, where each element represents an object returned from a task. The JSON object below represents a typical classification.
+
+```
+{
+  "_id": ObjectId("5527fe2545626f2c7a010000"),
+  "workflow_id": ObjectId("5526dbdc65626f1b6b020000"),
+  "subject_id": ObjectId("5526dbdc65626f1b6b050000"),
+  "annotations": {
+    "0": {
+      "task": "determine_has_records",
+      "value": "yes",
+      "_key": "0.04673911537975073"
+    },
+    "1": {
+      "task": "identify_records",
+      "_key": "0.2517089892644435",
+      "_toolIndex": "2",
+      "value": {
+        "0": {
+          "key": "0",
+          "tool": "0",
+          "x": "459.50298683142955",
+          "y": "441.3859649122807",
+          "_key": "0.6388408085331321"
+        },
+        "1": {
+          "key": "1",
+          "tool": "1",
+          "x": "995.9941801192058",
+          "y": "219.4736842105263",
+          "width": "734.017496271003",
+          "height": "73.15789473684214",
+          "_key": "0.4052213248796761",
+          "status": "mark"
+        },
+        "2": {
+          "key": "2",
+          "tool": "2",
+          "x": "1588.573089068886",
+          "y": "1024.2105263157894",
+          "yLower": "1074.2105263157894",
+          "yUpper": "974.2105263157894",
+          "_key": "0.15537359076552093"
+        }
+      }
+    }
+  },
+  "location": "offline/example_subjects/logbookofalfredg1851unse_0083.jpg",
+  "started_at": "2015-04-10T16:45:18.559Z",
+  "finished_at": "2015-04-10T16:45:25.616Z",
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/41.0.2272.118 Safari/537.36"
+}
+```
+
+The workflow can be partially reconstructed simply by inspecting the annotations. The first task, named determine_has_records, prompts the user to indicate if the subject has any transcribable records. The second task, identify_records, asks users to draw marks around each record to be transcribed at a later time. It’s clear that the user marked three records, each with a different marking tool, identified by its tool index. Note that the tools produce slightly different data.
+
+# Workflows
+Workflows are represented by a JSON object.
+
+As the user advances through each task in a workflows
+
+An empty classification is created at the beginning of each workflow
+
+The state of the workflow, that is, which task and tool is currently active, whether or not the task navigation allows you to go onto the next task or submit your work, etc., depends entirely upon the contents of the last annotation. The following code uses currentAnnotation to determine the task component that will be stored in TaskComponent for rendering.
+
+```
+annotations = @props.classification.annotations
+currentAnnotation = annotations[annotations.length-1] # the last annotation
+
+currentTask = @props.workflow.tasks[currentAnnotation?.task]
+TaskComponent = tasks[currentTask.tool]
+```
+
+When a workflow is first loaded, the current task automatically defaults to the one specified by the first_task key. An empty annotation is created with a call to the addAnnotationForTask() method, which is passed a task key. In this case, where no annotations have been made yet, taskKey == first_task.
+
+A classification prop is set before the Mark component is mounted. This is where all the user’s work is stored, within the annotations object. Any changes to classification are updated via json-api-client, which listens for events and uses Promises to keep asynchronous events in order. 
+
+
 
