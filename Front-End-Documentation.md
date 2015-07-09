@@ -6,12 +6,20 @@ A uniquely identifiable media document, usually containing an image, that users 
 
 Depending on the workflow, subjects may generate child subjects with their own workflow. A typical example is as follows: Users may annotate a primary subject by placing marks on regions that require subsequent transcription. Once a mark is submitted, it becomes a child subject with its own workflow. In this case, the secondary workflow could be a series of transcription tasks. In theory, the child subjects can continue to generate additional child subjects _ad infinitum_, but keep in mind that the initial goal can take exponentially longer to complete.
 
-* **primary** The initial subject that users are asked to work on.
-* **secondary**, **k-ary** Sections, as marked by volunteers, of a primary media document to be transcribed. A secondary subject always maintains its parent objectID
-secondary subjects and have secondary subjects. For example a mark task on a primary subject can create a transcription subject which after being transcribed 5 times can produce a consensus subject. Primary-> Transcribe -> Verify
-classification: a record of a volunteer’s responses to a given subject’s workflow; contains the subject id and annotations
-annotation: a record of the event data associated with a volunteer’s response, for example in the transcribe phase on notes from nature this would be the answer to one of the input prompts for a label.
-workflow: represents the series of marking or transcribing tasks, both ordered and unordered, for a set of subjects. 
+* **primary** The initial subject that users are asked to work on; by default belongs to the Mark workflow
+* **secondary** Immediate descendant of the primary subject; by default belongs to the Transcribe workflow
+* **tertiary** Immediate descendant of the secondary subject; grandchild of the primary subject; by default belongs to the Verify workflow.
+* **k-ary** Additional descendants (quartenary, etc.) of the primary subjects; while, supported, their use is strongly discouraged unless a custom project demands it.
+
+### classification 
+A record of a volunteer’s responses to a given subject’s workflow; contains the subject id and annotation
+
+### annotation
+A record of the user's response to a given task; for example, a _mark_ that designates a region to be transcribed, the answer to a question, in the Mark and Transcribe workflows, respectively. 
+
+### workflow 
+Represents the series of marking, transcribing, or verification tasks, both ordered and unordered, for a set of subjects; there is a one-to-one correspondence between a subject and a workflow 
+
 mark workflow: 
 transcribe workflow: 
 verify workflow
