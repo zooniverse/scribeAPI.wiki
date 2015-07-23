@@ -64,6 +64,8 @@ rails s
 
 ## Deploy
 
+### Add Heroku App
+
 * Create an account at http://heroku.com
 * Install heroku-toolbelt:
 ```
@@ -78,12 +80,15 @@ heroku apps:create emigrantbank
 heroku git:remote --app emigrantbank
 ```
 
+### Register DB
 * Create a compose.io mongodb instance at https://compose.io
 * Add a user (e.g. 'scribe-emigrantbank-user', '**********')
 * Register db creds in heroku env, e.g.:
 ```
 heroku config:set "MONGOLAB_URI=mongodb://scribe-emigrantbank-user:***************@dogen.mongohq.com:10082/scribe-emigrantbank"
 ```
+
+### Register OAuth Providers
 * Save all of your OAUTH keys to the Heroku env:
 ```
 heroku config:set "GOOGLE_ID=*********************************************.apps.googleusercontent.com"
@@ -91,3 +96,14 @@ heroku config:set "GOOGLE_SECRET=************************"
 heroku config:set "FACEBOOK_ID=817972851652302"
 heroku config:set "FACEBOOK_SECRET=********************************"
 etc...
+```
+
+### Push It
+* Allow browserify to work with this one weird trick
+```
+heroku config:add BUILDPACK_URL=https://github.com/ddollar/heroku-buildpack-multi.git 
+```
+* Push code:
+```
+git push heroku master
+```
