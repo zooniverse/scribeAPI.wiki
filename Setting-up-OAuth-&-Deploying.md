@@ -1,0 +1,93 @@
+# Various notes for project set up
+
+## Auth
+
+### Google
+
+Obtain Google auth Client ID and Client Secret:
+
+* Log in to https://console.developers.google.com
+* Create a new Project if necessary
+* Select APIs & auth > APIs
+* Enable "Google+ API" and "Contacts API"
+* Select APIs & auth > Credentials
+* Under OAuth, Create a new Client ID
+* Enter authorized URIs, e.g.:
+```
+Authorized JavaScript Origins: http://localhost:3000/
+Authorized redirect URIs: http://localhost:3000/users/auth/google_oauth2/callback
+```
+* In your app root, create an .env with:
+```
+export set GOOGLE_ID=*********************************************.apps.googleusercontent.com
+export set GOOGLE_SECRET=************************
+```
+
+
+### Facebook
+
+* Go to https://developers.facebook.com 
+* Select "My Apps" > "Add a new app"
+* Enter an app name (e.g. 'Scribe')
+* Select 'Website' for app type
+* Enter your Site URL (e.g. http://localhost:3000 for testing)
+* Ignore all that noise about js integration
+* Reload page so that you can select "My Apps" > [app name]
+* Click "Settings" in sidebar and add a Contact Email
+* Click "Status & Review" in sidebar and make it public (At writing, prompt is "Do you want to make this app and all its live features available to the general public?")
+* Maybe add an app icon under "App Details", as this is what the user will see when logging in.
+* Save keys in your `.env`, e.g.:
+```
+export set FACEBOOK_ID=817972851652302
+export set FACEBOOK_SECRET=********************************
+```
+
+### Zooniverse
+
+Instructions TK
+
+* Save keys in your `.env`, e.g.:
+```
+ZOONIVERSE_ID="09252f03********************************************************"
+ZOONIVERSE_SECRET="****************************************************************" 
+```
+
+
+## Test App Locally
+* Before starting app, run:
+```
+source .env
+rails s
+```
+* Browse to http://localhost:3000
+
+
+## Deploy
+
+* Create an account at http://heroku.com
+* Install heroku-toolbelt:
+```
+brew install heroku-toolbelt
+```
+* In your app folder, create the heroku app, e.g.:
+```
+heroku apps:create emigrantbank
+```
+* Register heroku remote, e.g.:
+```
+heroku git:remote --app emigrantbank
+```
+
+* Create a compose.io mongodb instance at https://compose.io
+* Add a user (e.g. 'scribe-emigrantbank-user', '**********')
+* Register db creds in heroku env, e.g.:
+```
+heroku config:set "MONGOLAB_URI=mongodb://scribe-emigrantbank-user:***************@dogen.mongohq.com:10082/scribe-emigrantbank"
+```
+* Save all of your OAUTH keys to the Heroku env:
+```
+heroku config:set "GOOGLE_ID=*********************************************.apps.googleusercontent.com"
+heroku config:set "GOOGLE_SECRET=************************"
+heroku config:set "FACEBOOK_ID=817972851652302"
+heroku config:set "FACEBOOK_SECRET=********************************"
+etc...
