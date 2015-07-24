@@ -19,8 +19,8 @@ Authorized redirect URIs: http://localhost:3000/users/auth/google_oauth2/callbac
 ```
 * In your app root, create an .env with:
 ```
-export set GOOGLE_ID=*********************************************.apps.googleusercontent.com
-export set GOOGLE_SECRET=************************
+export GOOGLE_ID=*********************************************.apps.googleusercontent.com
+export GOOGLE_SECRET=************************
 ```
 
 
@@ -38,8 +38,8 @@ export set GOOGLE_SECRET=************************
 * Maybe add an app icon under "App Details", as this is what the user will see when logging in.
 * Save keys in your `.env`, e.g.:
 ```
-export set FACEBOOK_ID=817972851652302
-export set FACEBOOK_SECRET=********************************
+export FACEBOOK_ID=817972851652302
+export FACEBOOK_SECRET=********************************
 ```
 
 ### Zooniverse
