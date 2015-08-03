@@ -44,14 +44,19 @@ export FACEBOOK_SECRET=********************************
 
 ### Zooniverse
 
-Instructions TK
-
+* Log in at https://panoptes.zooniverse.org/oauth/applications
+* You should see "Your applications" and a "New Application" link. If you do not, contact Zooniverse (TODO: contact info?).
+* Click 'New Application' and enter a Name (e.g. 'Scribe') and your dev and prod URIs, e.g.
+```
+http://localhost:3000
+http://emigrantbank.herokuapp.com
+```
+* Click 'Submit'
 * Save keys in your `.env`, e.g.:
 ```
-ZOONIVERSE_ID="09252f03********************************************************"
-ZOONIVERSE_SECRET="****************************************************************" 
+export ZOONIVERSE_ID=d48226eb4c5e74************************************************
+export ZOONIVERSE_SECRET=**********************************************
 ```
-
 
 ## Test App Locally
 * Before starting app, run:
@@ -95,7 +100,8 @@ heroku config:set "GOOGLE_ID=*********************************************.apps.
 heroku config:set "GOOGLE_SECRET=************************"
 heroku config:set "FACEBOOK_ID=817972851652302"
 heroku config:set "FACEBOOK_SECRET=********************************"
-etc...
+heroku config:set "ZOONIVERSE_ID=d48226eb4c5e74************************************************"
+heroku config:set "ZOONIVERSE_SECRET=**********************************************"
 ```
 
 ### Push It
