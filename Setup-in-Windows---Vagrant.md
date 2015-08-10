@@ -13,10 +13,9 @@ Adapted from [this article](http://tutorials.jumpstartlab.com/topics/vagrant_set
 2. Open up terminal as administrator, and from that directory run: `vagrant init hashicorp/precise32`
 3. Open that `Vagrantfile` in a text editor and uncomment/modify the following line
 
-  ```config.vm.network "forwarded_port", guest: 3000, host: 3000 # Default Rails port
-     config.vm.network "forwarded_port", guest: 27017, host: 27017 # Default Mongodb port
-  ```
-  
+     `config.vm.network "forwarded_port", guest: 3000, host: 3000 # Default Rails port`
+     `config.vm.network "forwarded_port", guest: 27017, host: 27017 # Default Mongodb port`
+
   And add the following lines to [enable symbolic links](http://blog.rudylee.com/2014/10/27/symbolic-links-with-vagrant-windows/):
   
   ```config.vm.provider "virtualbox" do |v|
