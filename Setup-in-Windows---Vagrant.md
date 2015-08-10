@@ -23,12 +23,14 @@ Adapted from [this article](http://tutorials.jumpstartlab.com/topics/vagrant_set
     v.customize ["setextradata", :id, "VBoxInternal2/SharedFoldersEnableSymlinksCreate/v-root", "1"]
   end
   ```
+
 4. In terminal run `vagrant up` and `vagrant ssh`
 5. Install git:
 
   ```sudo apt-get update
   sudo apt-get install git
   ```
+
 6. Install & start mongodb:
 
   ```sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
@@ -37,6 +39,7 @@ Adapted from [this article](http://tutorials.jumpstartlab.com/topics/vagrant_set
   sudo apt-get install -y mongodb-org
   sudo service mongod start
   ```
+
 7. Install RVM & Ruby:
 
   ```sudo apt-get install curl
@@ -46,22 +49,26 @@ Adapted from [this article](http://tutorials.jumpstartlab.com/topics/vagrant_set
   rvm install 2.1.5
   rvm use 2.1.5 --default
   ```
+
 8. Install Node:
 
   ```sudo apt-get install nodejs
   sudo apt-get install npm
   npm config set registry http://registry.npmjs.org/
   ```
+
 9. Clone project:
 
   ```cd /vagrant
   git clone https://github.com/zooniverse/scribeAPI.git
   cd scribeAPI
   ```
+
 10. Setup gems and modules:
 
   ```bundle
   npm install
   rake db:create db:migrate db:seed
   ```
+
 11. Run the server: `rails s`, and go to http://localhost:3000 in your browser
