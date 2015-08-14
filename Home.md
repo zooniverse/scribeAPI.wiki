@@ -14,9 +14,9 @@ This will be where we document the development and design of the Scribe project.
 * [[Emigrant Savings Bank]]
 
 [[Set up your Project]]
-*[[Design]]
-*[[Data Model & Tools Config]]
-*[[Creating Custom Marking Tools]]
+* [[Design]]
+* [[Data Model & Tools Config]]
+* [[Creating Custom Marking Tools]]
 
 [[Terms and Keywords]]
 
