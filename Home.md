@@ -9,6 +9,7 @@ This will be where we document the development and design of the Scribe project.
 
 [[Design]]
 
+[[Terms and Keywords]]
 
 # Inspiration
 * NYTimes R&D Lab: Madison [[project](http://madison.nytimes.com/) | [Blog post](http://blog.nytlabs.com/2014/10/14/madison-semantic-listening-through-crowdsourcing/)]
