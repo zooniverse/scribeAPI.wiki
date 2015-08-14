@@ -10,12 +10,18 @@
 Adapted from [this article](http://tutorials.jumpstartlab.com/topics/vagrant_setup.html)
 
 1. Create a new project directory, e.g. C:\projects
-2. Open up terminal as administrator, and from that directory run: `vagrant init hashicorp/precise32`
+2. Open up terminal as administrator, and initialize vagrant from project directory: 
+
+  ```
+  cd /projects
+  vagrant init hashicorp/precise32
+  ```
+
 3. Open that `Vagrantfile` in a text editor and uncomment/modify the following lines
 
   ```
-     config.vm.network "forwarded_port", guest: 3000, host: 3000 # Default Rails port
-     config.vm.network "forwarded_port", guest: 27017, host: 27017 # Default Mongodb port
+  config.vm.network "forwarded_port", guest: 3000, host: 3000 # Default Rails port
+  config.vm.network "forwarded_port", guest: 27017, host: 27017 # Default Mongodb port
   ```
   
   And add the following lines to [enable symbolic links](http://blog.rudylee.com/2014/10/27/symbolic-links-with-vagrant-windows/):
