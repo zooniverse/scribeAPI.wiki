@@ -10,7 +10,7 @@
 Adapted from [this article](http://tutorials.jumpstartlab.com/topics/vagrant_setup.html)
 
 1. Create a new project directory, e.g. C:\projects
-2. Open up terminal as administrator, and initialize vagrant from project directory: 
+2. Open up [command prompt as administrator](https://technet.microsoft.com/en-us/library/Cc947813(v=WS.10).aspx), and initialize vagrant from project directory: 
 
   ```
   cd /projects
