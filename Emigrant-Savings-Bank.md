@@ -55,8 +55,14 @@ There are about 6,400 mortgages in the 10 reels that make up the Bond and Mortga
 [SAMPLE IMAGES](https://drive.google.com/a/nypl.org/folderview?id=0B7vD_dNzt2XrVjlhUmNOYmQwMDg&usp=sharing)
 [tk]
 
-## Transcription Elements
-TK
+## Transcription Elements  
+###Transcription Fields  
+**Record Date**  
+**Record Number**  
+**Mortgager Name**  
+**Street Address**  
+**Amount Loaned**  
+**Valuation**  
 
 ### Anomalies
 * Unreadable elements
