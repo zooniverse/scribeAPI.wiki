@@ -85,4 +85,8 @@ Adapted from [this article](http://tutorials.jumpstartlab.com/topics/vagrant_set
   rake db:create db:migrate db:seed
   ```
 
-11. Run the server: `rails s`, and go to http://localhost:3000 in your browser
+11. Setup your project (replace 'PROJECT_KEY' with the name of your project e.g. 'emigrant')
+
+   `rake project_load['emigrant']`
+
+12. Run the server: `rails s`, and go to http://localhost:3000 in your browser
