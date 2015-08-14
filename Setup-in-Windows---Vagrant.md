@@ -87,6 +87,6 @@ Adapted from [this article](http://tutorials.jumpstartlab.com/topics/vagrant_set
 
 11. Setup your project (replace 'PROJECT_KEY' with the name of your project e.g. 'emigrant')
 
-   `rake project_load['emigrant']`
+   `rake project_load['PROJECT_KEY']`
 
 12. Run the server: `rails s`, and go to http://localhost:3000 in your browser
