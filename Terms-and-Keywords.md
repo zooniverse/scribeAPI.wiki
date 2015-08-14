@@ -1,3 +1,9 @@
+## annotation
+A record of the user's response to a given task; for example, a _mark_ that designates a region to be transcribed, the answer to a question, in the Mark and Transcribe workflows, respectively. 
+
+## classification 
+A record of a volunteer’s responses to a given subject’s workflow; contains the subject id and annotation.
+
 ## subject 
 A uniquely identifiable media document, usually containing an image, that users are asked to work on; contained in a JSON object along with data that includes a URI, classification count (see _classification_), and any parent subjects. 
 
@@ -7,12 +13,6 @@ Depending on the workflow, subjects may generate child subjects with their own w
 * **secondary** Immediate descendant of the primary subject; by default belongs to the Transcribe workflow.
 * **tertiary** Immediate descendant of the secondary subject; grandchild of the primary subject; by default belongs to the Verify workflow.
 * **k-ary** Additional descendants (quartenary, etc.) of the primary subjects; while, supported, their use is strongly discouraged unless a custom project demands it.
-
-## classification 
-A record of a volunteer’s responses to a given subject’s workflow; contains the subject id and annotation.
-
-## annotation
-A record of the user's response to a given task; for example, a _mark_ that designates a region to be transcribed, the answer to a question, in the Mark and Transcribe workflows, respectively. 
 
 ## task
 A general task component which is passed tools or several specific tasks that are pre-populated with tools? NOTE: this is a technical term that is more specific than simply "something that needs to get done."
