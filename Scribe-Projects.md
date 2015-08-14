@@ -1,11 +1,5 @@
 Zooniverse and NYPL have committed to developing Scribe through practical, real-world projects.
 
-
-# NYPL: NYC Street Views
-* Milstein collection
-* Lots of photographic views of NYC with cataloging and location data for each photograph
-
-
 # NYPL: Emigrant Savings Bank
 The [Milstein Division](http://www.nypl.org/locations/divisions/milstein) & [Manuscripts and Archives](http://www.nypl.org/locations/divisions/manuscripts-division) hold a tremendous amount of records from [Emigrant Savings Bank](https://en.wikipedia.org/wiki/Emigrant_Savings_Bank), which are known to be of tremendous value for genealogical researchers.
 
