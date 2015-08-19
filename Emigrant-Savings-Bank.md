@@ -75,18 +75,19 @@ There are about 6,400 mortgages in the 10 reels that make up the Bond and Mortga
 ## Digitization
 The entire collection has been microfilmed and has a [tremendously detailed finding aid](http://archives.nypl.org/uploads/collection/pdf_finding_aid/emigrant.pdf).
 
-### Digitization Specification
-In conversation with digitization vendors (see below), it appears the protocol for most microfilm digitizations is to _not_ output TIFFs. [//TODO FOR RIORDAN: Confirm this and also get quote for if we were to do TIFFs, just for giggles and for "easier" repository ingest].
 
-> 10 reels
+### Digitization Specification
+In conversation with digitization vendors (see below), it appears the protocol for most microfilm digitization is to _not_ output TIFFs. We opted for TIFFs for "easier" repository ingest.
+
+> 21 reels
 >
-> 200 dpi [$40/reel] or 300 dpi [$60/reel] - still not 100% sure which we'll go with
+> 300 DPI uncompressed, greyscale TIFFs [$80/reel]
 >
 > Delivery on a USB drive (to be shipped back with the reels)
 > 
-> Files to be organized into folders named by item call number and reel numbers (to be written on the outside of the boxes). Images to be named sequentially within those folders. [e.g.
+> Files are organized into folders named by item call number and reel numbers (written on the outside of the boxes). Images are named sequentially within those folders. 
 > 
-> Filetype: JPEG
+> Filetype: TIFF
 
 ### Vendors
 We have identified [http://generationimaging.com/](Generation Imaging) as our microfilm digitizer of choice for this project.
@@ -94,7 +95,3 @@ We have identified [http://generationimaging.com/](Generation Imaging) as our mi
 > Here are the prices for tiffs if required by themselves or along side the JPEGs (200 dpi [$40/reel] or 300 dpi [$60/reel]).
 > LZW compressed greyscale tiffs be $50 per roll for 200dpi and $70 per roll for the 300dpi.
 > Uncompressed greyscale tiffs would be a $60 for 200dpI and $80 for the 300dpi. Would need a large external storage.
-
-We're waiting on a final quote once we decide on the DPI and TIFF questions (decision relative to available budget).
-
-The vendor converted twenty-one 35mm reels to 300 DPI uncompressed, greyscale TIFF, folders named by reel label.
