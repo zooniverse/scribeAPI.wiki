@@ -96,3 +96,5 @@ We have identified [http://generationimaging.com/](Generation Imaging) as our mi
 > Uncompressed greyscale tiffs would be a $60 for 200dpI and $80 for the 300dpi. Would need a large external storage.
 
 We're waiting on a final quote once we decide on the DPI and TIFF questions (decision relative to available budget).
+
+The vendor converted twenty-one 35mm reels to 300 DPI uncompressed, greyscale TIFF, folders named by reel label.
