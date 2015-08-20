@@ -4,6 +4,9 @@ A record of the user's response to a given task; for example, a _mark_ that desi
 ## classification 
 A record of a volunteer’s responses to a given subject’s workflow; contains the subject id and annotation.
 
+## mark  
+Task requiring users to annotate the location of specific fields. A variety of mark tools are available in the config and should be selected based on the field being marked.  
+
 ## subject 
 A uniquely identifiable media document, usually containing an image, that users are asked to work on; contained in a JSON object along with data that includes a URI, classification count (see _classification_), and any parent subjects. 
 
@@ -19,6 +22,12 @@ A general task component which is passed tools or several specific tasks that ar
 
 ## tool
 An user interface component that enables a volunteer to execute a given task.
+
+## transcribe  
+The task asking users to transcribe the text on the page for a particular field, annotated during the mark task phase.
+
+## verify  
+The task asking users to compare two transcriptions of the same field and select the most accurate.
 
 ## workflow 
 Represents the series of marking, transcribing, or verification tasks, both ordered and unordered, for a set of subjects; there is a one-to-one correspondence between a subject and a workflow.
