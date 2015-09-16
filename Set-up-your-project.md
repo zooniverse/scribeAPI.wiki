@@ -261,7 +261,7 @@ To load a project called “proj-name” with configuration path [ROOT]/project/
   project:load[proj-name]
 ```
 
-Project:load is always non-destructive. Calling project:load on a project that has already been loaded will update the content, style, subjects, and workflows of the project without destroying anything. Primary keys will persist as will classifications and generated subjects. Any new subjects found in the subjects jsons will be added. If the database contains subjects not found in the subjects jsons, those subjects will be marked 'inactive'.
+Project:load is always non-destructive. Calling project:load on a project that has already been loaded will update the content, style, subjects, and workflows of the project without destroying anything. Primary keys will persist as will classifications and generated subjects. Any new subjects found in the subjects jsons will be added. If the database contains subjects not found in the subjects jsons, those subjects will be marked 'inactive' but not deleted.
 
 ## Update a specific area of a project:
 
@@ -287,7 +287,7 @@ To activate changes made to a Mark task (or anything else task related):
   project:load[proj-name,workflows]
 ```
 
-After adding several new subjects csvs, to activate the new subjects (without deleting/deactivating any existing):
+After adding several new subjects csvs, to activate the new subjects (without deleting any existing):
 ```
   project:load[proj-name,subjects]
 ```
@@ -299,6 +299,8 @@ To clear the database of all projects, subjects, and classifications:
 ```
   project:drop[proj-name]
 ```
+
+Note that, unless the database contains another project, this will completely break the app. This should only be used to remove a project from the database that one no longer needs.
 
 ## Drop-reload a project
 
