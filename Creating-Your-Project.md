@@ -80,4 +80,18 @@ And fill in the following JSON
 }
 ```
 
+## Create pages with supporting content
+
+Your can create any number of supporting pages that will appear as links in the top navigation of the project website. Simply add them to the `content` folder of your project directory
+
+```
+my_project/
++-- content/
+|   +-- about.html.erb
+|   +-- home.html.erb
+|   +-- team.html.erb
+```
+
+The pages support html and markdown syntax.
+
 Next step: [Create your project workflows](Project-Workflows)
