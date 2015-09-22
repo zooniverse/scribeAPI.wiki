@@ -1,54 +1,14 @@
-# III. Set up your project
+# Setting up your project
 
-If you follow along in this section step-by-step, there's a very good chance you'll create your first Scribe project. Since each project has its own combination features and requirements, there may be sections that you can skip. Rest assured, we will tell you when you can do so.
+If you follow along step-by-step, there's a very good chance you'll create your first Scribe project. Since each project has its own combination features and requirements, there may be sections that you can skip. Rest assured, we will tell you when you can do so.
 
 ## Set up your environment
 
-With the exception of the Mongo database and node modules, the setup of a Scribe project is more or less like a typical Rails project. The code snippets will be for a Mac environment with [Homebrew](http://brew.sh/) installed. For Windows users, please see our [Windows Setup Process](https://github.com/zooniverse/scribeAPI/wiki/Setup-in-Windows-Vagrant).
+With the exception of the Mongo database and node modules, the setup of a Scribe project is more or less like a typical Rails project.
 
-1. Install Git
-   ```
-   brew update
-   brew install git
-   git --version
-   ```
-   
-2. Install RVM/Ruby/Rails
-   ```
-   curl -L https://get.rvm.io | bash -s stable --auto-dotfiles --autolibs=enable --rails
-   ```
-   Quit and reload terminal, then install Ruby version 2.1.5
-   ```
-   rvm install 2.1.5
-   rvm use 2.1.5 --default
-   ```
-   
-3. Install and start MongoDB
-   ```
-   brew install mongodb
-   mkdir -p /data/db
-   mongod
-   ```
-   
-4. Install node
-   ```
-   brew install node
-   npm -v
-   ```
-   
-5. Clone repository
-   ```
-   cd /your/web/apps/folder
-   git clone https://github.com/zooniverse/scribeAPI.git
-   cd scribeAPI
-   ```
-   
-6. Install gems and modules
-   ```
-   bundle install
-   npm install
-   ```
-   
+[Mac OSX Setup](Setup-Mac-OSX)
+[Windows Setup](Setup-in-Windows-Vagrant)
+[Unix Setup](Setup-Unix)
 
 ## Configure your project
 
@@ -152,7 +112,54 @@ The `mark.json` workflow requires users to annotate the location of specific fie
 
 You can see sample configurations in our sample projects: [anzac](https://github.com/zooniverse/scribeAPI/blob/master/project/anzac/workflows/mark.json), [emigrant](https://github.com/zooniverse/scribeAPI/blob/master/project/emigrant/workflows/mark.json), and [whale_tales](https://github.com/zooniverse/scribeAPI/blob/master/project/whale_tales/workflows/mark.json).
 
-Parameters:
+##### Marking tasks
+
+A Mark workflow consists of one or more tasks for the user to perform on a document. In this example, we will create three ordered tasks that will be queued up for the next transcribe task.
+
+```
+{
+  "name":"mark",
+  "label":"Mark Workflow",
+  "generates_subjects": true,
+  "generates_subjects_for": "transcribe",
+  "first_task":"the_first_task",
+  "tasks": {
+    "the_first_task": {
+      "next_task": "the_second_task"
+    },
+    "the_second_task": {
+      "next_task": "the_last_task"
+    },
+    "the_last_task": {
+      "next_task": null
+    }
+  }
+}
+```
+
+##### Core tools
+
+Certain tools (e.g. 'pickOne') are "core tools", meaning they can appear in any workflow. 
+
+```
+...
+    "the_first_task": {
+      "tool": "pickOne",
+      "next_task": "the_second_task"
+    },
+...
+```
+
+Here is the list of tools available for the marking task:
+
+- `pickOne` - user selects one option from a list of options, similar to a radio button
+- `pickOneMarkOne` - 
+- `pickMany`
+- `SingleChoiceTask`
+
+##### Marking Tools
+
+Each marking task will have a tool associated with it. This will define what the user will be asked to do.
 
 ----
 
