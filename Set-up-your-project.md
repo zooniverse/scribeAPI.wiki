@@ -4,15 +4,13 @@ If you follow along step-by-step, there's a very good chance you'll create your 
 
 ## Set up your environment
 
-With the exception of the Mongo database and node modules, the setup of a Scribe project is more or less like a typical Rails project.
+Scribe requires Rails, MongoDB, and Node to be installed. Select your operating system for step-by-step instructions:
 
 - [Mac OSX Setup](Setup-Mac-OSX)
 - [Windows Setup](Setup-in-Windows-Vagrant)
 - [Unix Setup](Setup-Unix)
 
 ## Configure your project
-
-Typically, the only thing you'll need to do after preparing your images and setting up your environment is to create the configuration file to suit your project's needs.
 
 ### Create your project directory and files
 
