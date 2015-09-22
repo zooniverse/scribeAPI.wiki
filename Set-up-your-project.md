@@ -134,9 +134,29 @@ And fill in the following JSON
 }
 ```
 
-### Define tasks
+### Create your project workflows
 
-You can create a new task by creating an object with the following parameters:
+A workflow represents the series of marking, transcribing, or verification tasks, both ordered and unordered, for a set of subjects (e.g. documents, images). There is a one-to-one correspondence between a subject and a workflow. A project's workflows are defined in the following files:
+
+```
+my_project/
++-- workflows/
+|   +-- mark.json
+|   +-- transcribe.json
+|   +-- verify.json
+```
+
+#### Mark workflow
+
+The `mark.json` workflow requires users to annotate the location of specific fields or to simply answer questions about specific fields, for example whether or not a field is present in the document. If your project does not require transcription or validation, this is the only workflow you need.
+
+You can see sample configurations in our sample projects: [anzac](https://github.com/zooniverse/scribeAPI/blob/master/project/anzac/workflows/mark.json), [emigrant](https://github.com/zooniverse/scribeAPI/blob/master/project/emigrant/workflows/mark.json), and [whale_tales](https://github.com/zooniverse/scribeAPI/blob/master/project/whale_tales/workflows/mark.json).
+
+Parameters:
+
+----
+
+Here are some descriptions of the mark workflow parameters:
 
 | PARAMETER | TYPE | DEFAULT VALUE | REQUIRED? | DESCRIPTION |
 | :-------- | :--- | :------------ | :-------- | :---------- |
