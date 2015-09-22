@@ -54,6 +54,27 @@ With the exception of the Mongo database and node modules, the setup of a Scribe
 
 Typically, the only thing you'll need to do after preparing your images and setting up your environment is to create the configuration file to suit your project's needs.
 
+### Create your project directory and files
+
+1. In the `project/` directory, create a new folder with your project name, e.g. `my-project`
+2. This new folder should have the following file structure:
+   ```
+   my-project/
+   +-- content/
+   |   +-- help/
+   +-- images/
+   +-- subjects/
+   +-- tutorial/
+   +-- workflows/
+   +-- custom.js
+   +-- project.json
+   +-- styles.css
+   ```
+
+3. Take a look at example files in the project directories: [anzac](https://github.com/zooniverse/scribeAPI/tree/master/project/anzac), [emigrant](https://github.com/zooniverse/scribeAPI/tree/master/project/emigrant), or [whale_tales](https://github.com/zooniverse/scribeAPI/tree/master/project/whale_tales). You can even copy one of these projects, then add/remove/modify the files as necessary
+
+We will go into more detail about what goes into these files and folders in the next steps.
+
 ### Enter Project Details
 
 First, create a new project by entering your details in the project object. For example:
