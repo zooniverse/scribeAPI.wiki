@@ -6,9 +6,9 @@ If you follow along step-by-step, there's a very good chance you'll create your 
 
 With the exception of the Mongo database and node modules, the setup of a Scribe project is more or less like a typical Rails project.
 
-[Mac OSX Setup](Setup-Mac-OSX)
-[Windows Setup](Setup-in-Windows-Vagrant)
-[Unix Setup](Setup-Unix)
+- [Mac OSX Setup](Setup-Mac-OSX)
+- [Windows Setup](Setup-in-Windows-Vagrant)
+- [Unix Setup](Setup-Unix)
 
 ## Configure your project
 
