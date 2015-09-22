@@ -56,10 +56,10 @@ Typically, the only thing you'll need to do after preparing your images and sett
 
 ### Create your project directory and files
 
-1. In the `project/` directory, create a new folder with your project name, e.g. `my-project`
+1. In the `project/` directory, create a new folder with your project name, e.g. `my_project`
 2. This new folder should have the following file structure:
    ```
-   my-project/
+   my_project/
    +-- content/
    |   +-- help/
    +-- images/
@@ -77,33 +77,61 @@ We will go into more detail about what goes into these files and folders in the 
 
 ### Enter Project Details
 
-First, create a new project by entering your details in the project object. For example:
+Create a file `project.json` in your project directory like so:
 
-```javascript
-var project = Project.create({
-  producer: 'Zooniverse/NYPL',
-  title: 'Whale Tales',
-  description: 'The world\'s largest whaling library has been digitized.',
-  home_page_content: '<h1>Whale Tales</h1><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>',
-  summary: 'Transcribe ship logs from the New Bedford Whaling Museum',
-  organizations: [
+```
+my_project/
++-- images/
+|   +-- logo.svg
+|   +-- background.jpg
++-- project.json
+```
+
+And fill in the following JSON
+
+```json
+{
+  "title": "My Project: The One About Cats",
+  "short_title": "My Project",
+  "summary": "We want to see if (yes obviously) cats are better than animals",
+  "logo": "/assets/my_project/logo.svg",
+  "background": "/assets/my_project/background.jpg",
+  "admin_email": "admin@myproject.org",
+  "team_emails": [
+    "cat@myproject.org",
+    "kitten@myproject.org"
+  ],
+
+  "team": [
     {
-      name: 'Zooniverse',
-      location: 'Chicago IL',
-      description: 'World leaders in Citizen Science',
-      url: 'https://www.zooniverse.org'
+      "name": "Simba",
+      "role": "Lion",
+      "image": "http://placekitten.com/200/300",
+      "organization": "businesscat"
+    },
+    {
+      "name": "Butch Catsidy",
+      "role": "Cat",
+      "image": "http://placekitten.com/200/300",
+      "organization": "businesscat"
     }
   ],
-  team: [
+
+  "organizations": [
     {
-      name: 'John Doe',
-      location: 'New Bedford, MA',
-      description: '',
-      url: 'http://www.whalingmuseum.org'
+     "title": "Business Cat",
+     "description": "Deficit? You've got to be kitten me",
+     "url":"http://businesscat.org",
+     "logo": "http://businesscat.org/logo.png"
     }
   ],
-  background: ''
-})
+
+  "forum": {
+    "type": "discourse",
+    "base_url": "http://catchat.biz"
+  }
+
+}
 ```
 
 ### Define tasks
