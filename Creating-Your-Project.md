@@ -94,4 +94,6 @@ my_project/
 
 The pages support html and markdown syntax.
 
+----
+
 Next step: [Create your project workflows](Project-Workflows)
