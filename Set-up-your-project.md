@@ -4,17 +4,51 @@ If you follow along in this section step-by-step, there's a very good chance you
 
 ## Set up your environment
 
-With the exception of the Mongo database, the setup of a Scribe project is more or less like a typical Rails project.
+With the exception of the Mongo database and node modules, the setup of a Scribe project is more or less like a typical Rails project. The code snippets will be for a Mac environment with [Homebrew](http://brew.sh/) installed. For Windows users, please see our [Windows Setup Process](https://github.com/zooniverse/scribeAPI/wiki/Setup-in-Windows-Vagrant).
 
-*[TODO: more specific tech instructions with code snippets, etc]*
-
-1. Install Rails
-2. Install MongoDB
-3. Clone repository
-4. Install gems
-5. Install node modules 
-6. Create, migrate, and seed your database
-7. Start server, open browser
+1. Install Git
+   ```
+   brew update
+   brew install git
+   git --version
+   ```
+   
+2. Install RVM/Ruby/Rails
+   ```
+   curl -L https://get.rvm.io | bash -s stable --auto-dotfiles --autolibs=enable --rails
+   ```
+   Quit and reload terminal, then install Ruby version 2.1.5
+   ```
+   rvm install 2.1.5
+   rvm use 2.1.5 --default
+   ```
+   
+3. Install and start MongoDB
+   ```
+   brew install mongodb
+   mkdir -p /data/db
+   mongod
+   ```
+   
+4. Install node
+   ```
+   brew install node
+   npm -v
+   ```
+   
+5. Clone repository
+   ```
+   cd /your/web/apps/folder
+   git clone https://github.com/zooniverse/scribeAPI.git
+   cd scribeAPI
+   ```
+   
+6. Install gems and modules
+   ```
+   bundle install
+   npm install
+   ```
+   
 
 ## Configure your project
 
