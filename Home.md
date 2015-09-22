@@ -2,20 +2,17 @@ Welcome to the scribeAPI wiki!
 
 This will be where we document the development and design of the Scribe project.
 
-[[Introduction]]  
-[[Planning your first scribe project]]  
-[[Getting Started]]  
-[[Scribe Projects]] -- Overview
-* [[Emigrant Savings Bank]]
-
-[[Set up your Project]]  
-[[Front End Notes]]  
-[[Design]]  
-[[Data Model & Tools Config]]  
-[[Creating Custom Marking Tools]]  
-[[Setting up OAuth & Deploying]]  
-[[Setup in Windows Vagrant]]  
-[[Terms and Keywords]]  
+* [[Introduction]]
+* Project Setup
+  * [[Getting Started]]
+  * [[Set up your Project]]
+* Code & Technical Notes
+  * [[Data Model & Tools Config]]
+  * [[Creating Custom Marking Tools]]
+  * [[Setting up OAuth & Deploying]]
+  * [[Terms and Keywords]]
+* [[Scribe Projects]]
+  * [[Emigrant Savings Bank]]
 
 # Inspiration
 * NYTimes R&D Lab: Madison [[project](http://madison.nytimes.com/) | [Blog post](http://blog.nytlabs.com/2014/10/14/madison-semantic-listening-through-crowdsourcing/)]
