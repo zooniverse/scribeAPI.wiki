@@ -52,7 +52,7 @@ With the exception of the Mongo database and node modules, the setup of a Scribe
 
 ## Configure your project
 
-Typically, the only thing you'll need to do after preparing your images and setting up your environment is to define update the configuration file to suit your project's needs.
+Typically, the only thing you'll need to do after preparing your images and setting up your environment is to create the configuration file to suit your project's needs.
 
 ### Enter Project Details
 
