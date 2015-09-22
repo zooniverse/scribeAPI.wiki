@@ -1,4 +1,4 @@
-The first step to configuring your project, is to create your project directory and files.
+The first step to configuring your project, is to create your project directory and files and input information about your project.
 
 ## Create your project directory and files
 
