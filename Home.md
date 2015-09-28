@@ -16,7 +16,7 @@ This will be where we document the development and design of the Scribe project.
     * [Create Help Content](Project-Help-Content)
     * [Customize Design](Project-Design-Customization)
   * Load your project
-    * [[Rake-Commands-For-Projects]]
+    * [[Rake Commands For Projects]]
     * [Deploying Your Project](Project-Deployment)
 * Code & Technical Notes - Supporting documents for the curious and technically-inclined
   * [[Data Model & Tools Config]]
