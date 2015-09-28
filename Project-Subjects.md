@@ -61,4 +61,6 @@ The columns are as follows:
 * `meta_data_%integer%` - _String_ - Arbitrary known data about the group that may be useful to display
 * `retire_count` - _Integer_ - Number indicating threshold for retiring the subject operated on in a given workflow. Read more about this on the [[Project Workflows]] page.
 
+-----
+
 Next step: [Create Help Content](Project-Help-Content)
