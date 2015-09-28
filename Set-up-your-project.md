@@ -14,8 +14,6 @@ Scribe requires Rails, MongoDB, and Node to be installed. Select your operating 
 
 1. [[Creating Your Project]] - Input information about your project
 2. [Define Your Project Workflows](Project-Workflows) - Define what you are asking your users to do
-   1. [Define Your Tasks](Workflow-Tasks) - the discrete actions your users will be performing
-   2. [Define Your Tools](Task-Tools) - the UI components the user will use to accomplish each task
 3. [Define Your Project Subjects](Project-Subjects) - Define what documents or images you are asking your users to perform tasks on
 4. [Create Help Content](Project-Help-Content) - _(optional)_ Create tips and tutorials to help your users perform tasks
 5. [Customize Design](Project-Design-Customization) - _(optional)_ Adjust the look and feel of your project
