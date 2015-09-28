@@ -19,7 +19,9 @@ my_project/
 |   +-- groups.csv
 ```
 
-Each csv file represents a set of subjects (we call them _ SubjectSets_). A Subject always belongs to a single SubjectSet. Multi-page documents are represented by multiple subjects associated by a single SubjectSet. A SubjectSet csv file may look like this:
+### SubjectSets
+
+Each csv file represents a set of subjects (we call them _ SubjectSets_). A Subject always belongs to a single SubjectSet. Multi-page documents are represented by multiple subjects associated by a single SubjectSet. The SubjectSet `group_cats.csv` file may look like this:
 
 ```
 order,file_path,thumbnail,width,height
@@ -37,4 +39,26 @@ The columns are as follows:
 * `width` - _Integer_ - width in pixels of media file
 * `height` - _Integer_ - height in pixels of media file
 
+### Groups
 
+Groups organize SubjectSets into related collections. The `groups.csv` file defines your groups like so:
+
+```
+key,name,description,cover_image_url,external_url,meta_data_1,retire_count
+dogs,The Dog Group,A Collection of Dog Images,http://placepuppy.com/400/300,http://en.wikipedia.org/wiki/Dog,Doggy Data,2
+cats,The Cat Group,A Collection of Cat Images,http://placekitten.com/400/300,http://en.wikipedia.org/wiki/Cat,Kitty Data,3
+mice,The Mouse Group,A Collection of Mouse Images,http://placemouse.com/400/300,http://en.wikipedia.org/wiki/Mouse,Mickey Data,2
+...
+```
+
+The columns are as follows:
+
+* `key` - _String_ - SubjectSet key in the filename of the SubjectSet, e.g. a key `dogs` refers to the SubjectSet `group_dogs.csv`
+* `name` - _String_ - The name of the group to be displayed
+* `description` - _Text_ - The description of the group to be displayed
+* `cover_image_url` - _String_ - The URL of the image that represents the group
+* `external_url` - _String_ - The external URL to link to for more information about this group
+* `meta_data_%integer%` - _String_ - Arbitrary known data about the group that may be useful to display
+* `retire_count` - _Integer_ - Number indicating threshold for retiring the subject operated on in a given workflow. Read more about this on the [[Project Workflows]] page.
+
+Next step: [Create Help Content](Project-Help-Content)
