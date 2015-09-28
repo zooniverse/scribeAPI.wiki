@@ -35,7 +35,7 @@ my_project/
 
 And fill in the following JSON
 
-```json
+```javascript
 {
   "title": "My Project: The One About Cats",
   "short_title": "My Project",
