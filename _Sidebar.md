@@ -1,7 +1,7 @@
 * [[Introduction]]
 * Project Setup
   * [[Getting Started]]
-  * [[Set up your Project]]
+  * [[Setting up your Project]]
 * Code & Technical Notes
   * [[Data Model & Tools Config]]
   * [[Creating Custom Marking Tools]]
