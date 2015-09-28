@@ -1,4 +1,6 @@
-A workflow represents the series of marking, transcribing, or verification tasks, both ordered and unordered, for a set of subjects (e.g. documents, images). There is a one-to-one correspondence between a subject and a workflow. A project's workflows are defined in the following files:
+A workflow represents the series of marking, transcribing, or verification tasks, both ordered and unordered, for a set of subjects (e.g. documents, images). There is a one-to-one correspondence between a subject and a workflow. This will be the most important and most comprehensive step for configuring your project.
+
+A project's workflows are defined in the following files:
 
 ```
 my_project/
