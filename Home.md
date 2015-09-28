@@ -5,7 +5,7 @@ This will be where we document the development and design of the Scribe project.
 * [[Introduction]]
 * Project Setup
   * [[Getting Started]]
-  * [[Set up your Project]]
+  * [[Setting up your Project]]
 * Code & Technical Notes
   * [[Data Model & Tools Config]]
   * [[Creating Custom Marking Tools]]
