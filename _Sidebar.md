@@ -12,7 +12,7 @@
     * [Create Help Content](Project-Help-Content)
     * [Customize Design](Project-Design-Customization)
   * Load your project
-    * [[Rake-Commands-For-Projects]]
+    * [[Rake Commands For Projects]]
     * [Deploying Your Project](Project-Deployment)
 * Code & Technical Notes
   * [[Data Model & Tools Config]]
