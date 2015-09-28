@@ -3,8 +3,8 @@ Welcome to the scribeAPI wiki!
 This will be where we document the development and design of the Scribe project.
 
 * [[Introduction]]
-* [[Getting Started]]
-* [[Setting up your Project]]
+* [[Getting Started]] - Before you start, an orientation for those unfamiliar with Scribe
+* [[Setting up your Project]] - Ready to dive in? Set up your first Scribe project
   * Setup Your Environment
     * [Mac OSX Setup](Setup-Mac-OSX)
     * [Windows Setup](Setup-in-Windows-Vagrant)
@@ -18,12 +18,12 @@ This will be where we document the development and design of the Scribe project.
   * Load your project
     * [[Rake-Commands-For-Projects]]
     * [Deploying Your Project](Project-Deployment)
-* Code & Technical Notes
+* Code & Technical Notes - Supporting documents for the curious and technically-inclined
   * [[Data Model & Tools Config]]
   * [[Creating Custom Marking Tools]]
   * [[Setting up OAuth & Deploying]]
   * [[Terms and Keywords]]
-* [[Scribe Projects]]
+* [[Scribe Projects]] - A list of projects built with Scribe
   * [[Emigrant Savings Bank]]
 
 # Inspiration
