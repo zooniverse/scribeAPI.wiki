@@ -332,4 +332,4 @@ Note that composite tool classifications are special in that they are a hash of 
 }
 ```
 
-Next section: [Define Your Project Subjects](Project-Subjects)
+Next step: [Define Your Project Subjects](Project-Subjects)
