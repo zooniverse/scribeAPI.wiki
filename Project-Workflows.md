@@ -83,7 +83,7 @@ A task is an action your ask a user to perform on a subject. A workflow has one 
 A task supports the following properties
 
 * `key`: _String_ - Workflow-unique alphanumeric (e.g. '0','1','mark_one'). Established as key of the task in the tasks hash in the workflow.json.
-* `tool`: _Enum_ - One of "pickAndMarkOne", "pointTool", "rectangleTool", "pickOne", "textTool", "numberTool", "dateTool", "compositeTool", "verifyTool". See below for detailed descriptions of these tools.
+* `tool`: _Enum_ - One of "pickAndMarkOne", "pointTool", "rectangleTool", "pickOne", "textTool", "numberTool", "dateTool", "compositeTool", "verifyTool". [See below](#tools) for detailed descriptions of these tools.
 * `instruction`: _Text_ - Friendly prompt given to user, which contextualizes task (e.g. "How many penguins are there?", "What color is this penguin?", "Choose the type of document")
 * `help`: _Hash_ - Help text can be constructed in one of two ways:
   * As a markdown file. For example, this configuration looks for the file `identify_records.md` in the `/project/my-project/content/help` folder:
@@ -105,7 +105,7 @@ A task supports the following properties
     
 * `generates_subjects`: _Bool_ - Indicates that some submitted classifications may generate secondary/tertiary subjects.
 * `generates_subject_type`: _String_ - Unique string identifying the type of subject generated. This must be unique across all tasks in the workflow. The value must match a task key in the destination workflow.
-* `tool_config`: _Hash_ - Specify arbitrary tool options. See the section on Tools below.
+* `tool_config`: _Hash_ - Specify arbitrary tool options. See the [section on Tools](#tools) below.
 
 ## Tools
 
@@ -329,3 +329,5 @@ Note that composite tool classifications are special in that they are a hash of 
   "instruction": "Enter any dated property valuations that were recorded"
 }
 ```
+
+Next section: [Define Your Project Subjects](Project-Subjects)
