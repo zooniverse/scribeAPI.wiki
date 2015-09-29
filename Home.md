@@ -2,8 +2,7 @@ Welcome to the scribeAPI wiki!
 
 This will be where we document the development and design of the Scribe project.
 
-* [[Introduction]]
-* [[Getting Started]] - Before you start, an orientation for those unfamiliar with Scribe
+* [[Getting Started]] - Before you set up your project, here's an orientation for those unfamiliar with Scribe
 * [[Setting up your Project]] - Ready to dive in? Set up your first Scribe project
   * Setup Your Environment
     * [Mac OSX Setup](Setup-Mac-OSX)
