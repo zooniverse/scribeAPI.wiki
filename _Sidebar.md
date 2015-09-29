@@ -18,5 +18,5 @@
   * [[Creating Custom Marking Tools]]
   * [[Setting up OAuth & Deploying]]
   * [[Terms and Keywords]]
-* [[Scribe Projects]]
+* [[Project Reference]]
   * [[Emigrant Savings Bank]]
