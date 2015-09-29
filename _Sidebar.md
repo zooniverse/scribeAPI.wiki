@@ -1,4 +1,3 @@
-* [[Introduction]]
 * [[Getting Started]]
 * [[Setting up your Project]]
   * Setup Your Environment
