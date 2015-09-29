@@ -6,8 +6,6 @@ So you have decided to start a Scribe project. After reading this guide, you wil
 * [How to create a new Scribe project](#create)
 * [The best practices for starting, promoting, and maintaining a crowdsourcing project](#best-practices)
 
-*[TODO: break up large sections into individual/wiki pages]*
-
 ## Am I in the right place?
 
 Before we get started, make sure you say *"yes"* to all of the following:
@@ -20,8 +18,6 @@ Before we get started, make sure you say *"yes"* to all of the following:
 
 In this guide, we will reference a number of crowdsourcing concepts and use a lot of Scribe lingo. Here's a brief primer on crowdsourcing concepts and how they are implemented in a Scribe project.
 
-*[TODO: Add supporting visuals for each example]*
-
 ### Subjects
 
 A **subject** is a uniquely identifiable image that you will ask users to perform a task on. Here are some examples:
@@ -29,6 +25,14 @@ A **subject** is a uniquely identifiable image that you will ask users to perfor
 * A **single page** in a diary
 * A **single photograph** in a scrapbook
 * A **single record** in an account book
+
+All of these are examples of what we call **primary subjects**, or the initial subject that users are asked to work on. We also have the concept of child subjects (that we call **secondary subjects**, ** tertiary subjects**, etc), which are generated from the primary subjects. For example:
+
+* A single page in a diary is a **primary subject**
+* A mark is placed on the diary indicating the location of a date. The mark is a **secondary subject**
+* A user transcribes the date that was marked. That transcription is a **tertiary subject**
+
+In theory, the child subjects can continue to generate additional child subjects _ad infinitum_, but in practice, Scribe workflows typically generate up to three descendant children. These three levels represent the three main [workflows](#user-content-workflows) available in Scribe: Mark, Transcribe, and Verify.
 
 ### Groups
 
@@ -59,7 +63,7 @@ A **workflow** represents a series of ordered or unordered tasks to be performed
 
 ### Tasks
 
-A **task** is an action your ask a user to perform on a subject. Here are some examples:
+A **task** is an action you ask a user to perform on a subject. Here are some examples:
 
 * A user **marks** where the date is written in a page of a diary.
 * A user **indicates** whether or not a person is present in a photograph.
@@ -96,17 +100,17 @@ The ideal image collection candidate has the following traits:
 
 Sometimes you will need to preprocess your images to make their format or layout simpler or more consistent. Here are some resources that may help:
 
-*[TODO: Link to tools]*
-
-* De-skewer - for removing skew from images
-* Auto-cropper - for removing unnecessary borders or margins from images
-* Image splitter - for extracting multiple subjects from images
+* [OpenCV](http://opencv.org/) - an open source computer vision and machine learning software library.
+* [Python Imaging Library (PIL)](http://pythonware.com/products/pil/) - adds image processing capabilities to your Python interpreter.
+* [GIMP](http://www.gimp.org/) - free software for such tasks as photo retouching, image composition, and image authoring.
+* [ImageMagick](http://www.imagemagick.org/script/index.php) - a software suite to create, edit, compose, or convert bitmap images.
+* [R](https://www.r-project.org/) - a free software environment for statistical computing and graphics.
 
 #### Image hosting
 
 Scribe currently does not provide image hosting, so you will have to host the images yourself. Here are some resources:
 
-*[TODO: Link to image hosting]*
+
 
 ### III. Set up your project
 
