@@ -1,4 +1,4 @@
-# Getting Started With Scribe, A Guide
+# Getting Started With Scribe, A Primer
 
 So you have decided to start a Scribe project. After reading this guide, you will know:
 
