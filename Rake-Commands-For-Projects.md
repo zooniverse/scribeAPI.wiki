@@ -53,3 +53,7 @@ To drop a project (including all classifications and subjects) and completely re
 ```
   project:reload[proj-name]
 ```
+
+----
+
+Next step: [[Setting up OAuth & Deploying]]
