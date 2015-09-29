@@ -16,7 +16,7 @@ This will be where we document the development and design of the Scribe project.
     * [Customize Design](Project-Design-Customization)
   * Load your project
     * [[Rake Commands For Projects]]
-    * [Deploying Your Project](Project-Deployment)
+    * [Deploying Your Project](Setting-up-OAuth-%26-Deploying)
 * Code & Technical Notes - Supporting documents for the curious and technically-inclined
   * [[Data Model & Tools Config]]
   * [[Creating Custom Marking Tools]]
