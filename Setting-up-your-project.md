@@ -22,5 +22,5 @@ Scribe requires Rails, MongoDB, and Node to be installed. Select your operating 
 
 - [Rake Commands For Managing Projects](Rake-Commands-For-Projects) - A set of rake tasks are available for creating, updating, and deleting projects
 - Once a project is loaded, you can visit [http://localhost:3000/](http://localhost:3000/) in your browser
-- [Deploying Your Project](Project-Deployment) - Follow these instructions for deploying your app to a production server
+- [Deploying Your Project](Setting-up-OAuth-%26-Deploying) - Follow these instructions for deploying your app to a production server
 
