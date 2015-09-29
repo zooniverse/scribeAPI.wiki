@@ -90,4 +90,4 @@ Adapted from [this article](http://tutorials.jumpstartlab.com/topics/vagrant_set
 
 12. Run the server: `rails s`, and go to http://localhost:3000 in your browser
 
-Next step: [Configure Your Project](Set-up-your-project#configure-your-project)
+Next step: [[Creating Your Project]]
