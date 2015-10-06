@@ -10,11 +10,13 @@
 ##Subjects
 
 ##Subject Groups
-Scribe allows for groupings of documents. 
+<!--Scribe allows for groupings of documents. -->
 
 #Config
 <!--How we configured the project to accomplish #3 (includes snippets of config code, plus explanations of why we did that vs. another way if applicable)-->
-##Mark  
+##Mark
+<!---->
+###Tools
 
 ##Transcribe  
 
