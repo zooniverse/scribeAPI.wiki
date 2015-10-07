@@ -11,14 +11,18 @@ Extracting and structuring the building-level mortgage records from Emigrant Sav
 The documents are grouped by record book. Volunteers can explore the materials this way, or simply dive in.
 
 There are four different templates used in these records, but we've standardized the information being gathered from each. The data being captured are:
-+Amount Loaned
+
 +Record Date
-+
-+
-+
-+
-+
-+
++Record Number
++Mortgager Name
++Street Address
++Amount Loaned
++Number of Stories
++Building Material
++Valuation (of building, land, and/or total)
++Building Description
++Ground Dimensions
+
 ##Subjects
 
 ##Subject Groups
