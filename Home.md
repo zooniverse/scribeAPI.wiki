@@ -22,7 +22,7 @@ This will be where we document the development and design of the Scribe project.
   * [[Creating Custom Marking Tools]]
   * [[Setting up OAuth & Deploying]]
   * [[Terms and Keywords]]
-* [[Scribe Projects]] - A list of projects built with Scribe
+* Scribe Projects - A list of projects built with Scribe
   * [[Borrowing History: Emigrant Savings Bank]]
   * [[Measuring the Anzacs]]
   * [[Old Weather: Whaling]]
