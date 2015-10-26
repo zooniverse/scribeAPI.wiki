@@ -19,7 +19,7 @@
   * [[Setting up OAuth & Deploying]]
   * [[Terms and Keywords]]
 * [[Project Reference]]
-  * [[Emigrant Savings Bank]]
+  * [[Borrowing History: Emigrant Savings Bank]]
   * [[Measuring the Anzacs]]
   * [[Old Weather: Whaling]]
   * [[Crowdsourcing-Best-Practices]]
