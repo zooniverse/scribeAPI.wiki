@@ -1,10 +1,10 @@
-#Project Description
+##Project Description
 <!--Brief description of project-->
 
-#Documents
+##Documents
 <!--Examples of the documents (showing the range and what we are collecting)-->
 
-#Data
+##Data
 <!--A brief outline of the data we are collecting (potentially with supporting image clippings) also mention subject groups-->
 
 <!--insert snippet about grouping subjects?-->
