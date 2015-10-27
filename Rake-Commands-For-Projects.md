@@ -17,13 +17,12 @@ For speed, one may wish to skip certain aspects of project load. To only update 
 
 AREA can be any of the following:
 * `content`: Update page content, help texts (excluding help text occurring inside workflow jsons), & tutorials
-* `style`: Update custom images, js, fonts, and styles
 * `subjects`: Update groups, sets, subjects (without deleting anything)
 * `workflows`: Update workflows & tasks
 
-For example, to activate changes one has made to styles.css, custom.js, or changes to fonts:
+For example, to activate changes one has made to project title, description, or custom pages:
 ```
-  project:load[proj-name,style]
+  project:load[proj-name,content]
 ```
 
 To activate changes made to a Mark task (or anything else task related):
@@ -52,6 +51,16 @@ To drop a project (including all classifications and subjects) and completely re
 
 ```
   project:reload[proj-name]
+```
+
+##Troubleshooting Stale Data
+
+Note that project and workflows are cached using action_cache. Cache is normally cleared when updates are made to projects and workflows. If you notice a change you made to your project or workflow config isn't reflected on your site - or that your site is completely broken after running project:reload - you may need to issue a host-specific cache purge.
+
+For *Heroku*, run this locally:
+```
+heroku plugins:install https://github.com/heroku/heroku-repo.git
+heroku repo:purge_cache -a appname
 ```
 
 ----
