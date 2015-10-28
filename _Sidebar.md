@@ -19,6 +19,6 @@
   * [[Setting up OAuth & Deploying]]
   * [[Terms and Keywords]]
 * [[Project Reference]]
-  * [[Borrowing History: Emigrant Savings Bank]]
+  * [[Project Design: Emigrant]]
   * [[Measuring the Anzacs]]
   * [[Old Weather: Whaling]]
