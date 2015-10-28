@@ -19,6 +19,6 @@
   * [[Setting up OAuth & Deploying]]
   * [[Terms and Keywords]]
 * [[Project Reference]]
-  * [[Project Design: Emigrant]]
+  * [[Emigrant City]]
   * [[Measuring the Anzacs]]
   * [[Old Weather: Whaling]]
