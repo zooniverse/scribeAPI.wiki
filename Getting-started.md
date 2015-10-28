@@ -25,7 +25,7 @@ A **subject** is a uniquely identifiable image that you will ask users to perfor
 * A **single photograph** in a scrapbook
 * A **single record** in an account book
 
-All of these are examples of what we call **primary subjects**, or the initial subject that users are asked to work on. We also have the concept of child subjects (that we call **secondary subjects**, ** tertiary subjects**, etc), which are generated from the primary subjects. For example:
+All of these are examples of what we call **primary subjects**, or the initial subject that users are asked to work on. We also have the concept of child subjects (that we call **secondary subjects**, **tertiary subjects**, etc), which are generated from the primary subjects. For example:
 
 * A single page in a diary is a **primary subject**
 * A mark is placed on the diary indicating the location of a date. The mark is a **secondary subject**
