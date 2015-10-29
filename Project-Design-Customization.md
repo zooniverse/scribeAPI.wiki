@@ -6,18 +6,21 @@ You can override default css styles by editing this file:
 
 ```
 my_project/
-  +-- styles.css
++-- assets/
+|  +-- css/
+|    +-- styles.css
 ```
 
 You can also load custom images and fonts via CSS if you put the image/font files in your project's directory:
 
 ```
 my_project/
-+-- images/
-|   +-- my_logo.svg
-+-- fonts/
-|   +-- MyFont.eot
-|   +-- MyFont.woff
++-- assets/
+|  +-- images/
+|     +-- my_logo.svg
+|  +-- fonts/
+|     +-- MyFont.eot
+|     +-- MyFont.woff
 ```
 
 And you can refer to these assets in your `styles.css` file like so:
@@ -26,14 +29,14 @@ And you can refer to these assets in your `styles.css` file like so:
 
 @font-face {
   font-family: 'MyFont';
-  src: url('/assets/my_project/MyFont.eot');
-  src: url('/assets/my_project/MyFont.eot?#iefix') format('embedded-opentype'),
-       url('/assets/my_project/MyFont.woff') format('woff');
+  src: url('/fonts/MyFont.eot');
+  src: url('/fonts/MyFont.eot?#iefix') format('embedded-opentype'),
+       url('/fonts/MyFont.woff') format('woff');
 }
 
 .home-page .logo:before {
   content: ' ';
-  background-image: url('/assets/my_project/my_logo.svg');
+  background-image: url('/images/my_logo.svg');
 }
 
 ```
@@ -44,7 +47,9 @@ In some cases, you may want to load arbitrary javascript on your project's pages
 
 ```
 my_project/
-  +-- custom.js
++-- assets
+|  +-- javascript
+|    +-- custom.js
 ```
 
 For example, you can load your Google Analytics code by adding this to `custom.js`:
