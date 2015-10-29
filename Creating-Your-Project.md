@@ -10,10 +10,8 @@ The first step to configuring your project, is to create your project directory 
    |   +-- help/
    +-- assets/
    |  +-- css/
-   |    +-- styles.css
    |  +-- images/
    |  +-- javascript/
-   |    +-- custom.js
    +-- subjects/
    +-- tutorial/
    +-- workflows/
