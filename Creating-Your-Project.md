@@ -8,13 +8,16 @@ The first step to configuring your project, is to create your project directory 
    my_project/
    +-- content/
    |   +-- help/
-   +-- images/
+   +-- assets/
+   |  +-- css/
+   |    +-- styles.css
+   |  +-- images/
+   |  +-- javascript/
+   |    +-- custom.js
    +-- subjects/
    +-- tutorial/
    +-- workflows/
-   +-- custom.js
    +-- project.json
-   +-- styles.css
    ```
 
 3. Take a look at example files in the project directories: [anzac](https://github.com/zooniverse/scribeAPI/tree/master/project/anzac), [emigrant](https://github.com/zooniverse/scribeAPI/tree/master/project/emigrant), or [whale_tales](https://github.com/zooniverse/scribeAPI/tree/master/project/whale_tales). You can even copy one of these projects, then add/remove/modify the files as necessary
@@ -27,9 +30,10 @@ Create a file `project.json` in your project directory like so:
 
 ```
 my_project/
-+-- images/
-|   +-- logo.svg
-|   +-- background.jpg
++-- assets/
+|  +-- images/
+|     +-- logo.svg
+|     +-- background.jpg
 +-- project.json
 ```
 
@@ -40,8 +44,8 @@ And fill in the following JSON
   "title": "My Project: The One About Cats",
   "short_title": "My Project",
   "summary": "We want to see if (yes obviously) cats are better than animals",
-  "logo": "/assets/my_project/logo.svg",
-  "background": "/assets/my_project/background.jpg",
+  "logo": "/images/logo.svg",
+  "background": "/images/background.jpg",
   "admin_email": "admin@myproject.org",
   "team_emails": [
     "cat@myproject.org",
