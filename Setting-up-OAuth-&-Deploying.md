@@ -36,6 +36,7 @@ export GOOGLE_SECRET=************************
 * Click "Settings" in sidebar and add a Contact Email
 * Click "Status & Review" in sidebar and make it public (At writing, prompt is "Do you want to make this app and all its live features available to the general public?")
 * Maybe add an app icon under "App Details", as this is what the user will see when logging in.
+* Click 'Advanced' tab and add http://[domain]/users/auth/facebook/callback to "Valid OAuth redirect URIs"
 * Save keys in your `.env`, e.g.:
 ```
 export FACEBOOK_ID=817972851652302
