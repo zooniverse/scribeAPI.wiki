@@ -49,7 +49,6 @@ TODO: NOTE this is currently not working. Get 422 Unprocessable Entity when atte
 
 * Log in at https://panoptes.zooniverse.org/oauth/applications
 * You should see "Your applications" and a "New Application" link. If you do not, contact Zooniverse (TODO: contact info?).
-* 
 * Click 'New Application' and enter a Name (e.g. 'Scribe') and your dev and prod URIs, e.g.
 ```
 http://localhost:3000/users/auth/zooniverse/callback
