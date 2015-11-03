@@ -20,5 +20,5 @@
   * [[Terms and Keywords]]
 * [[Project Reference]]
   * [[Emigrant City]]
-  * [[Measuring the Anzacs]]
+  * [[Measuring the ANZACs]]
   * [[Old Weather: Whaling]]
