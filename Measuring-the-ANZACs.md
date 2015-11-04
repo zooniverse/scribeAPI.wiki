@@ -32,5 +32,3 @@ Data gathered from _Measuring the ANZACs_ will be used for three main purposes:
 <!--Note decisions about mark tools, branches if offered.-->
 
 ### Transcribe Workflow
-
-### Verify Workflow
