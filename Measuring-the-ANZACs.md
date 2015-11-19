@@ -10,7 +10,7 @@
  The data being captured are:  
 
 ##Subject Sets  
-<!--Note multi-page vs single-page decision-->
+This project models a personnel record (all pages pertaining to an individual) as a subject set.
 
 ##Groups
 <!--Scribe allows for groupings of documents. Note decisions around intellectual or material grouping -->
