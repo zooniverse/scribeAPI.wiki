@@ -20,5 +20,6 @@
 
 ##Mark Workflow
 <!--Note decisions about mark tools, branches if offered.-->
+The mark workflow guides volunteers through multiple-choice and multiple-response marking tasks. All marking tasks generate new subjects for the transcription workflow. The mark workflow contains one branching task. It is the first task of the workflow, in which a participant is asked to choose the page type of the subject. The answer given for the page type task will determine which chain of tasks to present next. 
 
-### Transcribe Workflow
+##Transcribe Workflow
