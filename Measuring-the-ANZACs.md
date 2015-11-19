@@ -14,7 +14,7 @@ Personnel files provide a thorough description of an individual’s military ser
 
 Key types of documents within the files include:
 
-*Attestation Papers*: Filled out at enlistment, these documents provide a rich description of an individual when he (and sometimes she) entered the military, recording their identity, social and economic status, next of kin, and health information. They also fulfil a legal purpose wherein the individual swears they will serve in the military and follow orders.
+*Attestation Papers*: Filled out at enlistment, these documents provide a rich description of an individual when he (and sometimes she) entered the military, recording their identity, social and economic status, next of kin, and health information. They also fulfill a legal purpose wherein the individual swears they will serve in the military and follow orders.
 
 *History Sheets*: These papers record the major events in an individual’s military service, including embarkation from New Zealand, service in various theatres of war, wounds, sickness, capture and release as a prisoner of war, and death during the war.
 
@@ -23,20 +23,12 @@ Key types of documents within the files include:
 Archives New Zealand has digitized all of the pages in the personnel files, and we know the names of the individuals in a file and their serial number. Beyond that, we know little about the content of an individual file, and even what types of documents are present in the files.
 
 ##Data
-<!--A brief outline of the data we are collecting (potentially with supporting image clippings) also mention subject groups-->
-
-<!--insert snippet about grouping subjects?-->
-
- The data being captured are:  
+Volunteers can explore the pages of a personnel record in any order. Certain page types, such as the History Sheet, are formulaic documents that contain many of the same fields (e.g., name, unit) across different personnel records. The majority of the project's tasks gather data that the research team knows to be present in the files. However, this project also encourages volunteers to capture data the research team cannot predict, such as marginalia and unknown page types. 
 
 ##Subject Sets  
 This project models a personnel record (all pages pertaining to an individual) as a subject set.
 
-##Groups
-<!--Scribe allows for groupings of documents. Note decisions around intellectual or material grouping -->
-
 #Config
-<!--How we configured the project to accomplish #3 (includes snippets of config code, plus explanations of why we did that vs. another way if applicable)--> 
 
 ##Mark Workflow
 <!--Note decisions about mark tools, branches if offered.-->
