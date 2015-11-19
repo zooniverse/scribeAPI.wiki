@@ -25,3 +25,50 @@ The mark workflow guides volunteers through multiple-choice and multiple-respons
 All marking tasks use the rectangle tool to capture the location of text fields.   
 
 ##Transcribe Workflow
+
+The transcribe workflow consists of single-field transcription and composite-field transcription tasks.
+
+An example of a single-field transcription task:
+```
+        "dn_last_name": {
+            "tool": "textTool",
+            "tool_config": {},
+            "help": {
+                "title": "Transcription Help",
+                "file": "basic_transcribe_help"
+            },
+            "instruction": "Transcribe the entry for **last name**.",
+            "generates_subject_type": "dn_transcribed_last_name",
+            "next_task": null
+        }
+```
+
+An example of a composite-field transcription task:
+```
+        "att_transcribe_hearing": {
+            "tool": "compositeTool",
+            "help": {
+                "title": "Transcription Help",
+                "file": "basic_transcribe_help"
+            },
+            "tool_config": {
+                "tools": {
+                  "att_transcribe_hearing_r": {
+                    "tool": "textTool",
+                    "tool_config": {},
+                    "label": "Transcribe the entry for **right ear**",
+                    "generates_subject_type": "att_transcribed_hearing_r"
+                   },
+                  "att_transcribe_hearing_l": {
+                    "tool": "textTool",
+                    "tool_config": {},
+                    "label": "Transcribe the entry for **left ear**",
+                    "generates_subject_type": "att_transcribed_hearing_l"
+                  }
+                }
+            },
+            "next_task": null
+        }
+```
+
+The only time branching is used in this workflow is when we want to collect several fields of data from a row in table.
