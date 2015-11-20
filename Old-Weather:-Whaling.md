@@ -1,6 +1,6 @@
 ## Project Description
 <!--Brief description of project-->
-This is the third incarnation of the Old Weather projects which provide Arctic weather observations from mid-19th century ships' logs. In these projects, volunteers' transcriptions will contribute to climate model projections and will improve scientists' knowledge of past environmental conditions. In addition, historians will use to the transcriptions to track past ship movements and tell the stories of the people on board. For Old Weather: Whaling, Zooniverse partnered with the New Bedford Whaling Museum to create a transcription project using logbooks from mid-18th century to early-19th century whaling ships.
+This is the third incarnation of the Old Weather projects which provide Arctic weather observations from mid-19th century ships' logs. In these projects, volunteers' transcriptions will contribute to climate model projections and will improve scientists' knowledge of past environmental conditions. In addition, historians will use the transcriptions to track past ship movements and tell the stories of the people on board. For Old Weather: Whaling, Zooniverse partnered with the New Bedford Whaling Museum to create a transcription project using logbooks from mid-18th century to early-19th century whaling ships.
 
 ## Documents
 <!--Examples of the documents (showing the range and what we are collecting)-->
