@@ -20,14 +20,18 @@ Since `subject sets` represent logbooks, they contain multiple `subjects` that a
 
 ##Groups
 <!--Scribe allows for groupings of documents. Note decisions around intellectual or material grouping -->
-In Scribe, `groups` are the only entities that
+In Scribe, each `group` has its own "info" page that is pre-populated with any metadata included in the `groups.csv` manifest file. In addition, groups are automatically listed in the homepage (as long as there is more than one group present), along with links to the "info" page and available workflows. This allows users to browse through ships and gives them the ability to go directly into the `mark` or `transcribe` workflows.
 
-#Config
+# Config
 <!--How we configured the project to accomplish #3 (includes snippets of config code, plus explanations of why we did that vs. another way if applicable)--> 
+The heavy narrative aspect of the documents found in Old Weather: Whaling informed several Scribe features that are now standard (but remain, to some extent, optional). In an early beta test, several users reported being frustrated because they couldn't follow the stories that unfolded sequentially from page to page within a logbook. In other words, the `transcribe` workflow, which displays random marks in need of transcription, from a random logbook, was not sufficient. This prompted the addition of the `transcribe` button on each mark, which provides a direct way to transcribe a particular mark and return to the marking workflow immediately after.
 
-##Mark Workflow
+## Mark Workflow
 <!--Note decisions about mark tools, branches if offered.-->
 
+
 ### Transcribe Workflow
+The `transcribe` workflow serves random marks for transcription.
 
 ### Verify Workflow
+Old Weather: Whaling does not use the `verify` workflow at the moment.
