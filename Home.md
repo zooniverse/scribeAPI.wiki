@@ -28,10 +28,10 @@ This will be where we document the development and design of the Scribe project.
   * [[Old Weather: Whaling]]
 
 # Inspiration & Early Iterations
-* Zooniverse: Old Weather [[project](http://oldweather.org/)
-* Zooniverse: Scribe (precursor) [[repo](https://github.com/zooniverse/scribe)
-* NYPL Labs: What's on the Menu? [[project](http://menus.nypl.org/)
-* NYPL Labs: Ensemble [[project](http://ensemble.nypl.org)
-* NYPL Labs: Building Inspector [[project](http://buildinginspector.nypl.org)
+* Zooniverse: Old Weather [[project](http://oldweather.org/)]
+* Zooniverse: Scribe (precursor) [[repo](https://github.com/zooniverse/scribe)]
+* NYPL Labs: What's on the Menu? [[project](http://menus.nypl.org/)]
+* NYPL Labs: Ensemble [[project](http://ensemble.nypl.org)]
+* NYPL Labs: Building Inspector [[project](http://buildinginspector.nypl.org)]
 * NYTimes R&D Lab: Madison [[project](http://madison.nytimes.com/) | [Blog post](http://blog.nytlabs.com/2014/10/14/madison-semantic-listening-through-crowdsourcing/)]
 * NYTimes R&D Lab: Hive (Madison Platform) [[Code](https://github.com/nytlabs/hive) | [Blog Post](http://blog.nytlabs.com/2014/12/09/hive-open-source-crowdsourcing-framework/)]
