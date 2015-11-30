@@ -1,5 +1,3 @@
-Welcome to the scribeAPI wiki!
-
 This will be where we document the development and design of the Scribe project.
 
 * [[Getting Started]] - Before you set up your project, here's an orientation for those unfamiliar with Scribe
