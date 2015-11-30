@@ -1,4 +1,4 @@
-**Welcome to the scribeAPI wiki!**
+# Welcome to the scribeAPI wiki!
 
 Want to create a crowdsourcing project with Scribe? You've come to the right place.
 
