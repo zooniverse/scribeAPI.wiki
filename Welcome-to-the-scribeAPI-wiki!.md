@@ -20,7 +20,7 @@ Want to create a crowdsourcing project with Scribe? You've come to the right pla
   * [[Creating Custom Marking Tools]]
   * [[Setting up OAuth & Deploying]]
   * [[Terms and Keywords]]
-* Scribe Projects - A list of projects built with Scribe
+* Scribe Reference Projects - 3 (rather different) projects built with Scribe to introduce its capabilities:
   * [[Emigrant City]]
   * [[Measuring the Anzacs]]
   * [[Old Weather: Whaling]]
