@@ -1,3 +1,5 @@
+**Welcome to the scribeAPI wiki!**
+
 Want to create a crowdsourcing project with Scribe? You've come to the right place.
 
 * [[Getting Started]] - Before you set up your project, here's an orientation for those unfamiliar with Scribe
