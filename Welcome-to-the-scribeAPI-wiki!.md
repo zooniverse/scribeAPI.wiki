@@ -1,4 +1,4 @@
-This will be where we document the development and design of the Scribe project.
+Want to create a crowdsourcing project with Scribe? You've come to the right place.
 
 * [[Getting Started]] - Before you set up your project, here's an orientation for those unfamiliar with Scribe
 * [[Setting up your Project]] - Ready to dive in? Set up your first Scribe project
