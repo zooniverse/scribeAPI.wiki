@@ -21,9 +21,9 @@ Want to create a crowdsourcing project with Scribe? You've come to the right pla
   * [[Setting up OAuth & Deploying]]
   * [[Terms and Keywords]]
 * Scribe Reference Projects - 3 (rather different) projects built with Scribe to introduce its capabilities:
-  * [[Emigrant City (by NYPL Labs)]]
-  * [[Measuring the Anzacs (by Zooniverse)]]
-  * [[Old Weather: Whaling (by Zooniverse)]]
+  * [[Emigrant City]] (by NYPL Labs)
+  * [[Measuring the Anzacs]] (by Zooniverse)
+  * [[Old Weather: Whaling]] (by Zooniverse)
 
 # Inspiration & Early Iterations
 * Zooniverse: Old Weather [[project](http://oldweather.org/)]
