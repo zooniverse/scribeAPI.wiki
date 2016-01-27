@@ -41,6 +41,7 @@
 
 6. Setup gems and modules:
   ```
+  gem install bundle # if you don't already have it
   bundle
   npm install
   ```
