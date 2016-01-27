@@ -12,14 +12,14 @@
   echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
   sudo apt-get update
   sudo apt-get install -y mongodb-org
-  sudo service mongod start
+  sudo service mongodb start
   ```
 
 3. Install RVM & Ruby:
   ```
   sudo apt-get install curl
   \curl -sSL https://get.rvm.io | bash
-  source /home/vagrant/.rvm/scripts/rvm
+  source /home/{YOUR_USERNAME}/.rvm/scripts/rvm
   rvm requirements
   rvm install 2.1.5
   rvm use 2.1.5 --default
