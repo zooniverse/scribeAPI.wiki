@@ -27,7 +27,7 @@
    brew install mongodb
    mkdir -p /data/db
    chown `whoami`:admin /data/db
-   mongodb
+   mongod
    ```
    
 5. Install node
