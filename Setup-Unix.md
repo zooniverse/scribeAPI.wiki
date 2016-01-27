@@ -40,7 +40,7 @@
   ```
 
 6. Setup gems and modules:
-  ```
+  ```bash
   gem install bundle # if you don't already have it
   bundle
   npm install
