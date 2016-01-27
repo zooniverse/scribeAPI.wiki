@@ -19,7 +19,7 @@
   ```
   sudo apt-get install curl
   \curl -sSL https://get.rvm.io | bash
-  source /home/{YOUR_USERNAME}/.rvm/scripts/rvm
+  source /home/`whoami`/.rvm/scripts/rvm
   rvm requirements
   rvm install 2.1.5
   rvm use 2.1.5 --default
