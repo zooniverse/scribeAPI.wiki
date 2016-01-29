@@ -2,7 +2,7 @@
 
 Scribe's data model is rather complex and not ideal for reasoning about the data on has collected at later stages of one's transcription project. To support data analysis, Scribe includes a feature to generate data exports that collate all collected contributions into a series of JSON documents - one per Subject Set. These documents include all collected transcription data with confidence measures.
 
-The data is anonymyzed to the extent that no personal information included. User_ids are included to allow one to analyze individual contribution behavior, but those identifiers can not be used to retrieve an individual's name, email, or other personal information.
+The data is anonymized to the extent that no personal information included. User_ids are included to allow one to analyze individual contribution behavior, but those identifiers can not be used to retrieve an individual's name, email, or other personal information.
 
 The organization of each dump looks like this:
 ```
@@ -15,10 +15,10 @@ FinalSubjectSet
 These elements are described below.
 
 ## FinalSubjectSet (aka "collection of pages")
-This is the top level element storing all data in descendent Subjects
+This is the top level element storing all data in descendant Subjects
 
 * **id**: Unique identifier
-* **meta_data**: Hash of metadata fields copyied from original sets created at project initialization
+* **meta_data**: Hash of metadata fields copied from original sets created at project initialization
 * **search_terms_by_field**: Hash of all distinct values for each entity transcribed for the set
 * **subjects**: Array of Subject elements (see below)
 
@@ -31,10 +31,10 @@ A subject represent a single page and includes all assertions made about that pa
 * **status**: String representing status of the subject on the progress to completion. Values and their meanings include:
   * "active": Subject is being actively marked/transcribed
   * "bad": Subject has been taken out of the active pool because multiple contributors marked it as being blank or otherwise invalid.
-  * "retired": Subject has been taken out of the active pool because multipel contributors marked it as being complete.
+  * "retired": Subject has been taken out of the active pool because multiple contributors marked it as being complete.
 * **width**: Int pixel width of "standard" size image
 * **height**: Int pixel height of "standard" size image
-* **meta_data**: Hash of metadata fields copyied from original subjects created at project initialization
+* **meta_data**: Hash of metadata fields copied from original subjects created at project initialization
 * **assertions**: Array of Assertion elements (see below)
 
 ## Assertion
@@ -46,13 +46,13 @@ An assertion is a single declaration about data contained in an area of the page
   * "awaiting_transcriptions": Assertion represents represents at least one transcription, but based on project configuration requires additional transcriptions before proceeding to Verify (if applicable)
   * "complete": Assertion has sufficient transcriptions and votes as configured for the project to be considered a confident assertion.
   * "contentious": Assertion probably has merit, but contributors could not decide on the right data transcription, so no further classifications are allowed.
-* **name**: String name of the field as specified in the workflow task `export_name` configuration param
+* **name**: String name of the field as specified in the workflow task `export_name` configuration parameter.
 * **confidence**: Float representing confidence measure where 0 is very unconfident and 1.0 is 100% confident.
-* **data**: Hash of the data represented by the assertion. Note that low confidece assertions may have multiple alternate values in child Classifications
+* **data**: Hash of the data represented by the assertion. Note that low confidence assertions may have multiple alternate transcriptions represented by child "AssertionVersion" elements
 * **versions**: Array of AssertionVersion elements (see below)
 
 ## AssertionVersion
-An AssertionVersion is a single distinct transcription. Multple different transcriptions are possible for a given region. When they disagree, one AssertionVersion is created for each distint set of data. When multiple contributors submit identical data, their contributions are represented by a single AssertionVersion.
+An AssertionVersion is a single distinct transcription. Multiple different transcriptions are possible for a given region. When they disagree, one AssertionVersion is created for each distinct set of data. When multiple contributors submit identical data, their contributions are represented by a single AssertionVersion.
 
 * **data**: Hash of the data submitted by contributors. If prompt requested a single transcription, "value" will be the only entry.
 * **votes**: Int number of contributors agree on this version.
