@@ -4,6 +4,11 @@ Scribe's data model is rather complex and not ideal for reasoning about the data
 
 The data is anonymized to the extent that no personal information included. User_ids are included to allow one to analyze individual contribution behavior, but those identifiers can not be used to retrieve an individual's name, email, or other personal information.
 
+The export can be generated with this command:
+```
+rake project:build_and_export_final_data
+```
+
 The organization of each dump looks like this:
 ```
 FinalSubjectSet
