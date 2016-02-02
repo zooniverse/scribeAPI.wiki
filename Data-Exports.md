@@ -1,13 +1,27 @@
 # [Draft] Scribe Data Exports
 
-Scribe's data model is rather complex and not ideal for reasoning about the data on has collected at later stages of one's transcription project. To support data analysis, Scribe includes a feature to generate data exports that collate all collected contributions into a series of JSON documents - one per Subject Set. These documents include all collected transcription data with confidence measures.
+Scribe's data model is rather complex and not ideal for reasoning about the data one has collected at the end of one's transcription project. To support data analysis, Scribe includes a feature to generate data exports that collate all collected contributions into a series of JSON documents - one per Subject Set. These documents include all collected transcription data with confidence measures.
 
 The data is anonymized to the extent that no personal information included. User_ids are included to allow one to analyze individual contribution behavior, but those identifiers can not be used to retrieve an individual's name, email, or other personal information.
+
+# Creating
 
 The export can be generated with this command:
 ```
 rake project:build_and_export_final_data
 ```
+
+## Making It Public (Or Not)
+
+You have the option to advertise the availability of your data exports. After you've generated your first export, proceed to `YOURAPP/admin/data` where you'll find a checkbox to "Allow the public to download data". If you enable that option, your app will immediately enable requests to `YOURAPP/#/data/exports`, which advertises your rolling classification count, allows one to browse exports by keyword, and provides links to the latest dump. A link to an ATOM feed is also available in case researchers would like to be notified when new exports are available.
+
+Note that enabling "Allow the public to download data" at `YOURAPP/admin/data` will not, on its own, advertise the availability of the `/#/data/exports` route. If you'd like casual users of your project to discover the Data Exports page without, for example, you emailing it to them, you should include a link in one of your custom content pages. For example, if you have a "Data" page talking about the data you're collecting, you might include a markdown link like `[Download/Browse the Latest Exports](/#/data/exports)` somewhere in that page.
+
+You can disable "Allow the public to download data" at any time to restrict access to `/#/data/exports`. Note that the export ZIP files placed in ./public will technically be downloadable regardless of whether or not you've enabled "Allow the public to download data". The ZIP filenames are obscure to mitigate guessing, but nothing else prevents one from downloading a ZIP once one knows the filename. If you need to completely delete an export, you'll have to physically remove the ZIP from the filesystem.
+
+# Contents
+
+Data exports consist of a series of JSON documents - one per SubjectSet.
 
 The organization of each dump looks like this:
 ```
