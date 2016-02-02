@@ -108,6 +108,7 @@ A task supports the following properties
 * `generates_subjects`: _Bool_ - Indicates that some submitted classifications may generate secondary/tertiary subjects.
 * `generates_subject_type`: _String_ - Unique string identifying the type of subject generated. This must be unique across all tasks in the workflow. The value must match a task key in the destination workflow.
 * `tool_config`: _Hash_ - Specify arbitrary tool options. See the [section on Tools](#tools) below.
+* `export_name`: _String_ - Friendly name for the data point collected by this prompt. E.g. "Record Number", "Document Date" Useful when you export data later.
 
 ## Tools
 
