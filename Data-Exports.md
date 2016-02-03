@@ -11,6 +11,8 @@ The export can be generated with this command:
 rake project:build_and_export_final_data
 ```
 
+*Big caveat*: This process will attempt to write a big ZIP file to disk. If your project is hosted on a box with "ephemeral storage" like Heroku, the write may not succeed. In that case, you'll have to run the build_and_export_ locally on a copy of your database.
+
 ## Making It Public (Or Not)
 
 You have the option to advertise the availability of your data exports. After you've generated your first export, proceed to `YOURAPP/admin/data` where you'll find a checkbox to "Allow the public to download data". If you enable that option, your app will immediately enable requests to `YOURAPP/#/data/exports`, which advertises your rolling classification count, allows one to browse exports by keyword, and provides links to the latest dump. A link to an ATOM feed is also available in case researchers would like to be notified when new exports are available.
@@ -20,7 +22,7 @@ Note that enabling "Allow the public to download data" at `YOURAPP/admin/data` w
 You can disable "Allow the public to download data" at any time to restrict access to `/#/data/exports`. Note that the export ZIP files placed in ./public will technically be downloadable regardless of whether or not you've enabled "Allow the public to download data". The ZIP filenames are obscure to mitigate guessing, but nothing else prevents one from downloading a ZIP once one knows the filename. If you need to completely delete an export, you'll have to physically remove the ZIP from the filesystem.
 
 # Contents
-
+<a name="data-model"></a>
 Data exports consist of a series of JSON documents - one per SubjectSet.
 
 The organization of each dump looks like this:
