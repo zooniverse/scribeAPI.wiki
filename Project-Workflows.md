@@ -42,7 +42,7 @@ All workflows support the following properties:
 
 * `name`: _String_ - Unique key for this workflow. Must be one of 'mark', 'transcribe', or 'verify'
 * `label`: _String_ - Friendly name for workflow
-* `retire_limit`: _Int_ - Number indicating threshold for retiring the subject operated on in a given workflow. Mostly relevant to Mark workflow, where `retire_limit` is the number of times we require someone to say "There is nothing left to mark." In the Transcription & Verification workflows, `retire_limit` is ignored in favor of `subject_generation_after`. **Default `3`**.
+* `retire_limit`: _Int_ - Number indicating threshold for retiring the subject operated on in a given workflow. Mostly relevant to Mark workflow, where `retire_limit` is the number of times we require someone to say "There is nothing left to mark." In the Transcription & Verification workflows, `retire_limit` is ignored in favor of `generates_subject_after`. **Default `3`**.
 * `generates_subjects`: _Bool_ - Indicates that some submitted classifications may generate secondary/tertiary subjects. **Default `true`**.
 * `generates_subjects_for`: _String_ - Name of next workflow (if any) to associate with generated subjects, e.g. 'transcribe','verify', or null, which indicates there is no next workflow. **Default `null`**.
 * `generates_subjects_after`: _Int_ - Number of classifications a generated subject must represent before it's activated for the next workflow. In Transcribe and Verify workflow, upon activating a generated subject, the parent subject acquires status "complete". **Default `1`**.
