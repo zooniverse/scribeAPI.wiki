@@ -1,3 +1,5 @@
+> **Warning: This is an experimental feature that requires experimental code. Use (or merge) the [bots-and-data-export-release branch](https://github.com/zooniverse/scribeAPI/tree/bots-and-data-export-release) to use this experimental feature**
+
 # [Draft] Scribe Data Exports
 
 Scribe's data model is rather complex and not ideal for reasoning about the data one has collected at the end of one's transcription project. To support data analysis, Scribe includes a feature to generate data exports that collate all collected contributions into a series of JSON documents - one per Subject Set. These documents include all collected transcription data with confidence measures.
