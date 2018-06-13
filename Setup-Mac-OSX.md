@@ -30,9 +30,9 @@
    mongod
    ```
    
-5. Install node
+5. Install node. Note that you have to install a older version of node since new versions are not compatible. 
    ```
-   brew install node
+   brew install node@4
    npm -v
    ```
    
@@ -45,6 +45,7 @@
    
 7. Install gems and modules
    ```
+   gem install bundle # if you don't already have it
    bundle install
    npm install
    ```
