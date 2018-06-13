@@ -31,6 +31,7 @@
   sudo apt-get install npm
   npm config set registry http://registry.npmjs.org/
   ```
+  Note: You may need to also install `nodejs-legacy` if `contextify` node module fails to install because it is looking for `node` instead of `nodejs`
 
 5. Clone project:
   ```
@@ -50,6 +51,13 @@
 
    `rake project:load['PROJECT_KEY']`
 
-8. Run the server: `rails s`, and go to http://localhost:3000 in your browser
+8. Set DEVISE_SECRET_TOKEN environment variable to a random string 128 characters long
+   `export DEVISE_SECRET_TOKEN='3deb3d80d4a9c4bbcfc988f5b86ed69ec916ada1b4aeb1872e345fc4a7c07ee4c05127bed9e76e21f0f02feedcb6e16eb826d894820f4e338566cad73f39eded'`
+
+9. Set SECRET_KEY_BASE_TOKEN environment variable to a random string 30 characters long
+   `export SECRET_KEY_BASE_TOKEN='PSNR5QBQdQSradjbwd3gakE4Z6suhh'`
+
+10. Run the server: `rails s`, and go to http://localhost:3000 in your browser
+
 
 Next step: [[Creating Your Project]]
