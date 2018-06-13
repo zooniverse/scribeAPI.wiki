@@ -25,6 +25,8 @@
   rvm use 2.1.5 --default
   ```
 
+  Note: You may need to run `rvm get master` if the installation fails because of an [OpenSSL-compatibility issue](https://github.com/rvm/rvm/issues/3862).
+
 4. Install Node:
   ```
   sudo apt-get install nodejs
