@@ -34,13 +34,13 @@ Adapted from [this article](http://tutorials.jumpstartlab.com/topics/vagrant_set
 
 4. In your command window run `vagrant up` and `vagrant ssh`
 
-5. Install git from (git-scm)[https://git-scm.com/download/win], following (these instructions)[https://hackernoon.com/install-git-on-windows-9acf2a1944f0] if unsure which options to choose. You must install unix utilities with git to complete later installations. 
+5. Install git from [git-scm](https://git-scm.com/download/win), following [these instructions](https://hackernoon.com/install-git-on-windows-9acf2a1944f0) if unsure which options to choose. You must install unix utilities with git to complete later installations. 
 
-6. Install & start mongodb following (instructions at mongodb)[https://docs.mongodb.com/manual/tutorial/install-mongodb-on-windows/]
+6. Install & start mongodb following [instructions at mongodb](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-windows/)
 
-7. Install RVM & Ruby following (instructions at rvm.io)[https://rvm.io/rvm/install]. If you cannot run curl on your command line, you probably didn't install unix utilities with git. You could just install (cygwin)[https://cygwin.com/] instead now.
+7. Install RVM & Ruby following [instructions at rvm.io](https://rvm.io/rvm/install). If you cannot run curl on your command line, you probably didn't install unix utilities with git. You could just install [cygwin](https://cygwin.com/) instead now.
 
-8. Install Node and NPM from (Nodejs)[http://nodejs.org/] following (this tutorial)[https://blog.teamtreehouse.com/install-node-js-npm-windows] if necessary.
+8. Install Node and NPM from [Nodejs](http://nodejs.org/) following [this tutorial](https://blog.teamtreehouse.com/install-node-js-npm-windows) if necessary.
 
 9. Clone project:
 
