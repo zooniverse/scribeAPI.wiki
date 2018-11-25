@@ -32,42 +32,15 @@ Adapted from [this article](http://tutorials.jumpstartlab.com/topics/vagrant_set
   end
   ```
 
-4. In terminal run `vagrant up` and `vagrant ssh`
-5. Install git:
+4. In your command window run `vagrant up` and `vagrant ssh`
 
-  ```
-  sudo apt-get update
-  sudo apt-get install git
-  ```
+5. Install git from (git-scm)[https://git-scm.com/download/win], following (these instructions)[https://hackernoon.com/install-git-on-windows-9acf2a1944f0] if unsure which options to choose. You must install unix utilities with git to complete later installations. 
 
-6. Install & start mongodb:
+6. Install & start mongodb following (instructions at mongodb)[https://docs.mongodb.com/manual/tutorial/install-mongodb-on-windows/]
 
-  ```
-  sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
-  echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
-  sudo apt-get update
-  sudo apt-get install -y mongodb-org
-  sudo service mongod start
-  ```
+7. Install RVM & Ruby following (instructions at rvm.io)[https://rvm.io/rvm/install]. If you cannot run curl on your command line, you probably didn't install unix utilities with git. You could just install (cygwin)[https://cygwin.com/] instead now.
 
-7. Install RVM & Ruby:
-
-  ```
-  sudo apt-get install curl
-  \curl -sSL https://get.rvm.io | bash
-  source /home/vagrant/.rvm/scripts/rvm
-  rvm requirements
-  rvm install 2.1.5
-  rvm use 2.1.5 --default
-  ```
-
-8. Install Node:
-
-  ```
-  sudo apt-get install nodejs
-  sudo apt-get install npm
-  npm config set registry http://registry.npmjs.org/
-  ```
+8. Install Node and NPM from (Nodejs)[http://nodejs.org/] following (this tutorial)[https://blog.teamtreehouse.com/install-node-js-npm-windows] if necessary.
 
 9. Clone project:
 
